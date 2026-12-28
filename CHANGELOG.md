@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 — Unreleased / development candidate
+- Add an optional lazy-loaded prompt panel with an original 100-template RU/EN library, search, categories, favorites, a prompt builder and an introductory guide.
+- Add custom templates, collection import/export, quick actions and explicit dispatch to up to five selected services. Use clipboard fallback for services without supported query URLs or oversized URLs.
+- Include prompt preferences and template collections in the existing settings/full-backup format. Keep typed prompt queries transient; do not persist query history.
+- Add bounded validation and regression tests; no new permissions, runtime dependencies, server or API keys. Retain the accepted v1.7.0 development baseline separately.
+
 ## 1.7.0 — Unreleased
 - Separate settings and backup validation from the interface; add automated regression tests.
 - Preserve custom service order, visibility, selection, animation colors and opening modes when malformed imported services are discarded.

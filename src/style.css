@@ -31,3 +31,38 @@ html{background:var(--bg-color,#403047);isolation:isolate}html::before{content:"
 
 #headerLogo[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){main.all-glow form::before,main form:focus-within::before{display:none!important}}
+
+/* Prompt workspace: no layout or rendering cost while closed. */
+#promptPanel[hidden],#promptPanel [hidden],#promptToggle[hidden]{display:none!important}
+#promptPanel{position:fixed;z-index:5;inset:12px 12px 54px auto;width:min(380px,calc(100vw - 24px));overflow:auto;overscroll-behavior:contain;color:#f3f2f7;background:#21212cef;border:1px solid #ffffff26;border-radius:20px;padding:16px;box-shadow:0 12px 40px #0005;font:14px/1.45 system-ui,sans-serif}
+#promptPanel h2,#promptPanel h3{margin:0;font-size:17px}
+#promptPanel .pp-head,#promptPanel .pp-row,#promptPanel .pp-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#promptPanel .pp-head{justify-content:space-between;margin-bottom:12px}
+#promptPanel .pp-tabs{margin-bottom:12px}
+#promptPanel .pp-tabs button{flex:1}
+#promptPanel button{background:#ffffff17;color:inherit;border:1px solid #ffffff1b;border-radius:9px;padding:7px 9px;font-size:12px}
+#promptPanel button[aria-pressed=true]{background:#9477de55;border-color:#b9aaff}
+#promptPanel button:focus-visible,#promptPanel input:focus-visible,#promptPanel select:focus-visible,#promptPanel textarea:focus-visible{outline:2px solid #b9aaff;outline-offset:2px}
+#promptPanel label{display:flex;flex-direction:column;gap:4px;margin:9px 0;font-size:12px}
+#promptPanel .pp-row>label{flex:1;min-width:0}
+#promptPanel .pp-check{flex-direction:row;align-items:center}
+#promptPanel input:not([type=checkbox]),#promptPanel select,#promptPanel textarea{width:100%;margin:0;padding:7px;background:#13141e;color:#f5f4fa;border:1px solid #595b72;border-radius:8px;font:inherit;min-width:0}
+#promptPanel select[multiple],#promptPanel select[size]{padding:4px}
+#promptPanel option{padding:4px 5px}
+#promptPanel textarea{resize:vertical;min-height:44px}
+#promptPanel .pp-actions{margin:8px 0}
+#promptPanel #pp-editor{border:1px solid #77718d;border-radius:12px;padding:9px;margin:12px 0}
+#promptPanel #pp-send{background:#7664b6;border-color:#b19de9;flex:1;color:#fff}
+#promptPanel #pp-status{min-height:1.4em;font-size:12px;margin:8px 0 0;color:#d9d4e9}
+#promptPanel #pp-guide ol{padding-left:20px}
+#promptPanel #pp-guide li{margin:8px 0}
+@media(min-width:1040px){
+ body.prompt-open main{width:min(var(--width,670px),calc(100vw - 420px));margin-left:max(12px,calc((100vw - 420px - min(var(--width,670px),100vw - 420px))/2));margin-right:400px}
+}
+@media(max-width:600px){#promptPanel{inset:8px 8px 70px auto;width:calc(100vw - 16px);border-radius:14px;padding:12px}}
+body[data-theme=light] #promptPanel{background:#f9f8ff;color:#282431;border-color:#c3bdd5}
+body[data-theme=light] #promptPanel input:not([type=checkbox]),body[data-theme=light] #promptPanel select,body[data-theme=light] #promptPanel textarea{background:#fff;color:#282431;border-color:#9b93b3}
+body[data-theme=light] #promptPanel button{background:#e8e4f2;border-color:#c3bdd5}
+body[data-theme=light] #promptPanel button[aria-pressed=true]{background:#d7c8f2}
+body[data-theme=light] #promptPanel #pp-send{background:#7664b6;color:#fff}
+body[data-theme=light] #promptPanel #pp-status{color:#49396a}
