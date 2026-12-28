@@ -47,7 +47,7 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
  'pp-export':['Экспорт','Export'],'pp-import':['Импорт','Import'],'pp-role-label':['Роль','Role'],'pp-action-label':['Действие','Action'],
  'pp-format-label':['Формат','Format'],'pp-detail-label':['Детализация','Detail'],'pp-language-label':['Язык ответа','Response language'],
  'pp-query-label':['Запрос','Query'],'pp-use':['Взять запрос из поля поиска','Use search field query'],'pp-preview-label':['Предпросмотр','Preview'],
- 'pp-target-label':['Сервисы (до 5, Ctrl для выбора нескольких)','Services (up to 5; Ctrl/Cmd for multiple)'],
+ 'pp-target-label':['Сервисы (до 5, Ctrl/Cmd для выбора нескольких)','Services (up to 5; Ctrl/Cmd for multiple)'],
  'pp-copy':['Копировать','Copy'],'pp-send':['Открыть сервисы','Open services'],'pp-guide-title':['Как составить запрос','How to write a prompt'],
  'pp-guide-tip':['Сначала проверьте результат и только затем используйте его. Не вставляйте секреты или личные данные без необходимости.','Verify the result before using it. Avoid entering secrets or personal data unnecessarily.']
  };
@@ -120,7 +120,7 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
   if(!force&&next===signature)return;
   signature=next;
   for(const [id,[ru,en]] of Object.entries(strings))$(id).textContent=tr(ru,en);
-  panel.setAttribute('aria-label',tr('Промпты','Prompts'));
+  panel.setAttribute('aria-label',tr('Промпты','Prompts'));panel.querySelector('.pp-tabs').setAttribute('aria-label',tr('Режим','Mode'));
   $('pp-close').setAttribute('aria-label',tr('Закрыть','Close'));
   const modes={library:['Библиотека','Library'],builder:['Конструктор','Builder'],guide:['Гид','Guide']};
   for(const button of panel.querySelectorAll('[data-mode]'))button.textContent=tr(...modes[button.dataset.mode]);
