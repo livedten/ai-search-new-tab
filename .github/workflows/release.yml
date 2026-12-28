@@ -7,11 +7,23 @@ jobs:
   package:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Fetch exact commit with matching object format
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          case "${#GITHUB_SHA}" in
+            64) format=sha256 ;;
+            40) format=sha1 ;;
+            *) echo "Unsupported object format"; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.extraHeader=Authorization: Basic $auth" fetch --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - run: node --check src/app.js
       - run: mkdir -p dist && (cd src && zip -qr ../dist/ai-search-new-tab.zip .) && cp dist/ai-search-new-tab.zip dist/ai-search-new-tab-unsigned.xpi
       - uses: actions/upload-artifact@v4
