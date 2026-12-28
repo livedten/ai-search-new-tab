@@ -33,3 +33,5 @@ async function collection(files){const db=await dbPromise;return new Promise((re
 let wallpaperURL;function displayWallpaper(file){if(wallpaperURL)URL.revokeObjectURL(wallpaperURL);wallpaperURL=URL.createObjectURL(file);show(wallpaperURL);}
 document.getElementById('wallpapers').onchange=async e=>{try{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;await collection(files);displayWallpaper(files[0]);}catch(e){document.getElementById('status').textContent='Не удалось сохранить коллекцию обоев.';}};
 if(prefs.rotate)collection().then(files=>{if(files?.length)displayWallpaper(files[Math.floor(Math.random()*files.length)]);}).catch(()=>{});
+
+const settingsNav=document.getElementById('settingsNav');settingsNav.addEventListener('click',e=>{const b=e.target.closest('button[data-section]');if(!b)return;for(const tab of settingsNav.querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab===b));for(const panel of dialog.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==b.dataset.section;});
