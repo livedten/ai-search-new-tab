@@ -4,8 +4,8 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../src/core.js'), 'utf8');
 const sandbox = vm.createContext({ structuredClone, URL, Blob, File, atob, Uint8Array, createImageBitmap: async () => ({width:sandbox.__bitmapWidth||1,height:sandbox.__bitmapHeight||1,close(){sandbox.__bitmapClosed=(sandbox.__bitmapClosed||0)+1;}}) });
-vm.runInContext(source + '\nObject.assign(globalThis, { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob, restoreBackupStorage, validateSettingsIcons });', sandbox);
-const { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob, restoreBackupStorage, validateSettingsIcons } = sandbox;
+vm.runInContext(source + '\nObject.assign(globalThis, { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob, restoreBackupStorage, validateSettingsIcons, withWallpaperLock });', sandbox);
+const { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob, restoreBackupStorage, validateSettingsIcons, withWallpaperLock } = sandbox;
 const plain = value => JSON.parse(JSON.stringify(value));
 const image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=';
 const custom = name => ({ name, url: 'https://example.org/?q=%s' });
@@ -113,4 +113,20 @@ test('every literal translation key in app.js is defined', () => {
   const end=app.indexOf('const staticText=',begin);
   const translations=vm.runInNewContext(app.slice(begin,end)+'\ntranslations;');
   for(const m of app.matchAll(/\btr\((['"])(.*?)\1\)/g))assert.ok(Object.hasOwn(translations,m[2]),m[2]);
+});
+
+test('uses an exclusive named lock when available and preserves errors', async () => {
+  const calls=[];
+  const locks={request:async(name,task)=>{calls.push(name);return task();}};
+  assert.equal(await withWallpaperLock(locks,()=>42),42);
+  await assert.rejects(withWallpaperLock(locks,()=>{throw Error('operation');}),/operation/);
+  assert.deepEqual(calls,['ai-search-wallpapers','ai-search-wallpapers']);
+  assert.equal(await withWallpaperLock(undefined,()=>7),7);
+});
+test('remote storage refresh does not write settings or selection back', () => {
+  const app=fs.readFileSync(require('node:path').join(__dirname,'../src/app.js'),'utf8');
+  const refresh=app.slice(app.indexOf("window.addEventListener('storage'"),app.indexOf("document.addEventListener('visibilitychange'"));
+  assert.ok(refresh.includes("refreshRemotePrefs();applyPrefs();"));
+  assert.ok(refresh.includes("if(chosen)showWallpaper(chosen)"));
+  assert.doesNotMatch(refresh,/localStorage\.(setItem|removeItem)|savePrefs\(|displayWallpaper\(/);
 });
