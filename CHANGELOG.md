@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.0 — Unreleased
+## 1.6.0 — Released (2026-12-29)
 - Expanded catalog to 20 services; custom services, icons, order and opening modes.
 - Added appearance presets, animation controls and per-service glow settings.
 - Added wallpaper gallery, gradients, positioning, brightness and timed rotation.
@@ -12,4 +12,7 @@
 - CI and candidate packaging passed for commit 10f3bda; web-ext lint reported no errors, warnings or notices in the verified CI run.
 - User verified both package SHA-256 checksums against SHA256SUMS.txt.
 - Added a brand-permission register and Mozilla request record. The maintainer reported the request sent to trademark-permissions@mozilla.com; the original sent email and any response are not archived, and permission is not confirmed.
-- Third-party asset clearance, exhaustive localization and comprehensive security audit remain pending.
+- Published [GitHub release v1.6.0](https://github.com/livedten/ai-search-new-tab/releases/tag/v1.6.0) with the accepted unsigned archives.
+- Mozilla AMO file 5488303 approved on 2026-12-28 (automatic validation: 0 errors, 0 warnings); maintainer confirmed successful installation and operation of the signed XPI in Firefox.
+- Uploaded the signed XPI to the existing release and updated SHA256SUMS.txt for all three packages. No version or tag change.
+- Third-party asset clearance, exhaustive localization and comprehensive security audit remain pending. Mozilla signing is not trademark permission.
