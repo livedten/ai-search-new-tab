@@ -7,6 +7,9 @@
 - Subsequent fixes: 2f59f94 (dynamic translations), f13bda6 (backup validation and header visibility), 8983e23 (rollback), 1e66b94 (CSS).
 - Owner reported successful Firefox testing after these fixes. No independent automated runtime test or simulated storage-failure test is claimed.
 - MIT license added for original code and documentation.
+- Final unsigned build: GitHub Actions run 52400626609 on develop; release tag v1.6.0 targets merge commit b691f4bdaf3cd81a19e38d37bbf38d20fe671a81d768b79401ea2cba189c3837. Maintainer confirmed acceptance and matching SHA-256 for both unsigned archives: 77ccc34bcdf5b5469682fa5888afc4fef52f08d716e6c69e53cb3dd7d3e0b5f8.
+- Mozilla AMO file 5488303 approved on 2026-12-28 after automatic validation (0 errors, 0 warnings). Maintainer reported successful installation and functional testing of the signed XPI in Firefox; no separate cryptographic signature verification or manual AMO review is claimed.
+- On 2026-12-29 the maintainer supplied GitHub CLI output showing all four release assets: signed XPI, unsigned XPI, ZIP and SHA256SUMS.txt. The full signed digest is recorded in the release checksum file.
 
 ## Static review
 
@@ -20,8 +23,17 @@ Settings normalization restricts service URLs to HTTP(S), validates preferences 
 - Localization is improved but exhaustive bilingual coverage has not been demonstrated.
 - Third-party logo provenance, licenses and trademark conditions remain open; Mozilla permission status is unconfirmed.
 - Release scripts have not been tested through actual draft creation; provenance is locally mutable.
-- Final CI and package acceptance must be repeated for the exact release commit.
+- Compare the release tag with the exact source tree used for the candidate. A separate CI rerun on the merge commit is not asserted here.
 
-## Release gate
+## Release decision and remaining gate
 
-Do not publish until third-party distribution rights are resolved, final CI and package checks pass, and the release tag matches the candidate build commit. Unsigned XPI is not a signed Firefox distribution package. Preserve the previously verified candidate.
+Version 1.6.0 was published at the maintainer's explicit direction while third-party logo clearance remained unresolved. The original clearance gate was not satisfied; publication and AMO signing do not resolve it. Keep the issue open and assess or replace affected assets before future distribution if necessary. Preserve the existing release tag and verified source artifacts.
+
+## Procedure for future releases
+
+1. Confirm asset provenance and permission conditions, run validation, then build and document the exact source commit.
+2. Verify the unsigned package, manifest version and SHA-256, and confirm functional acceptance before release.
+3. Submit the accepted XPI to Mozilla AMO for signing via self-distribution; retain the approval record and download the resulting XPI without modifying its contents.
+4. Install the signed file in standard Firefox and test it.
+5. Publish the signed XPI alongside the original artifacts and a checksum file covering all packages. Keep the tag unchanged when adding signed assets to an existing release.
+6. Update bilingual installation instructions, changelog, audit and release notes; distinguish technical signing from trademark clearance.

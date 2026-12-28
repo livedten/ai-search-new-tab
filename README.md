@@ -10,6 +10,13 @@ Independent customizable Firefox new-tab extension. [Русский](README.ru.m
 - Russian and English interface; exhaustive translation coverage still requires final review.
 - Settings JSON and full local backup including images.
 
+## Installation (signed Firefox XPI)
+1. Open [release v1.6.0](https://github.com/livedten/ai-search-new-tab/releases/tag/v1.6.0) and download [the signed XPI](https://github.com/livedten/ai-search-new-tab/releases/download/v1.6.0/ai-search-new-tab-v1.6.0-signed.xpi).
+2. Optionally compare its SHA-256 with [SHA256SUMS.txt](https://github.com/livedten/ai-search-new-tab/releases/download/v1.6.0/SHA256SUMS.txt).
+3. In Firefox, open `about:addons`, select the gear menu, then Install Add-on From File, and select the signed XPI.
+
+The unsigned XPI and ZIP are retained as development artifacts, not signed installation packages. Self-distribution via GitHub is used; this does not imply a public AMO listing.
+
 ## Development installation
 Open about:debugging#/runtime/this-firefox, choose Load Temporary Add-on and select src/manifest.json. Temporary installation is not a signed release.
 
@@ -17,7 +24,7 @@ Open about:debugging#/runtime/this-firefox, choose Load Temporary Add-on and sel
 Run node --check src/app.js and npx --yes web-ext@8 lint --source-dir src. See GitHub Actions for CI and unsigned candidate builds.
 
 ## Project and release status
-Version 1.6.0 is under preparation on develop; main remains unchanged. The maintainer reported successful manual Firefox tests. The release candidate and recent fixes still require a final CI run and package acceptance against the exact release commit.
+Version 1.6.0 is published on GitHub. The maintainer reported successful package acceptance, SHA-256 verification of the unsigned artifacts, and installation and functional testing of the Mozilla-signed XPI in Firefox. Mozilla AMO file 5488303 was approved on 28 December 2026 after automatic validation (0 errors, 0 warnings). The signed XPI and updated checksums are available in the existing release. Manual review may still occur; signing does not grant trademark permission.
 
 Third-party logo/trademark clearance is not complete. A Mozilla Firefox logo permission request was reported sent by the maintainer to trademark-permissions@mozilla.com; no written response is recorded. See [third-party notices](THIRD_PARTY_NOTICES.md), [permission records](docs/brand-permissions/README.md) and [audit](AUDIT.md).
 
