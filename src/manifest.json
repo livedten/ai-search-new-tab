@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Google & AI Search",
+  "version": "1.5.0",
+  "description": "20 поисковых систем и ИИ, персонализация новой вкладки",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "dual-google-search@local.example",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "clipboardWrite"
+  ],
+  "icons": {
+    "48": "icon48.png",
+    "96": "icon96.png"
+  }
+}
