@@ -11,4 +11,5 @@
 - User confirmed 26 initial manual Firefox checks and 10 acceptance checks of the packaged unsigned XPI.
 - CI and candidate packaging passed for commit 10f3bda; web-ext lint reported no errors, warnings or notices in the verified CI run.
 - User verified both package SHA-256 checksums against SHA256SUMS.txt.
-- Third-party asset clearance, complete localization and comprehensive security audit remain pending.
+- Added a brand-permission register and Mozilla request record. The maintainer reported the request sent to trademark-permissions@mozilla.com; the original sent email and any response are not archived, and permission is not confirmed.
+- Third-party asset clearance, exhaustive localization and comprehensive security audit remain pending.
