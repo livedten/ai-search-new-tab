@@ -32,7 +32,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - run: node --check src/core.js
       - run: node --check src/app.js
+      - run: node --test tests/*.test.cjs
       - run: python -m json.tool src/manifest.json > /dev/null
       - run: npx --yes web-ext@8 lint --source-dir src
       - name: Package and checksum unsigned candidate
