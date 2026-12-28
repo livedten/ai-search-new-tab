@@ -10,3 +10,5 @@ form{margin:var(--spacing,16px) 0;border-radius:var(--radius,28px)}main[data-lay
 .service-icon{object-fit:contain}.mono-brand{filter:brightness(0) invert(1)}body[data-theme=light] .mono-brand{filter:brightness(0)}@media(prefers-color-scheme:light){body[data-theme=auto] .mono-brand{filter:brightness(0)}}
 
 h1 img{width:var(--logo-size,80px);height:var(--logo-size,80px)}
+
+h1 img{object-fit:contain}h1[hidden],#firefoxName[hidden]{display:none!important}.header-mono{filter:grayscale(1)}
