@@ -1,30 +1,20 @@
 # AI Search New Tab
 
-Customizable Firefox new tab with Google, AI assistants and search engines.
+Independent customizable Firefox new-tab extension. [Русский](README.ru.md)
 
-## Development status
+## Features
+- 20 built-in search and AI services, custom services, icons and ordering.
+- Appearance presets, individual glow settings, themes and adjustable search fields.
+- Local wallpaper gallery, gradients, rotation and timers.
+- Optional autofocus and Alt+1–9 / Alt+S shortcuts.
+- Russian and English interface (translation coverage is not yet complete).
+- Settings JSON and full local backup including images.
 
-The existing local baseline is v1.5.0. Source import is pending. The planned v1.6.0 is not released.
+## Development installation
+Open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on and select `src/manifest.json`. Temporary installation is not a signed release.
 
-## Roadmap
+## Validation
+Run `node --check src/app.js` and `npx --yes web-ext@8 lint --source-dir src`. See GitHub Actions for CI and unsigned candidate builds.
 
-- Import the complete v1.5.0 source into `src/`.
-- Preserve the existing Firefox extension ID and user settings.
-- Replace placeholder logos with locally bundled brand assets; verify redistribution terms and document attribution.
-- Add English and Russian localization, build automation and runtime tests.
-- Publish ZIP and Mozilla-signed XPI when ready.
-
-## Installation (development)
-
-After source import, open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on and select `src/manifest.json`.
-
-## Branches
-
-`main` — stable; `develop` — development.
-
-## Logo sources under consideration
-
-- https://whizi.io/tools/ai-logos/
-- https://icons.lobehub.com/
-
-Third-party trademarks remain the property of their respective owners. No affiliation is implied.
+## Status
+v1.6.0 is under preparation on develop; main remains the stable branch. Manual Firefox operation was confirmed by the maintainer; CI and release clearance remain pending. See [changelog](CHANGELOG.md), [privacy](PRIVACY.md), [security](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md). No affiliation with service providers or Mozilla is implied.
