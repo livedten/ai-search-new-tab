@@ -1,4 +1,4 @@
-const key='dual-search-background';let currentBackground='';function show(data){currentBackground=data||'';document.documentElement.style.setProperty('--wallpaper-image',data?`url("${data}")`:'linear-gradient(170deg,#403047,#b65468 52%,#efa04c)');}try{show(localStorage.getItem(key))}catch(e){}document.getElementById('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(!imageTypes.includes(f.type)||f.size>20*1024*1024)throw Error('image');await validateImageBlob(f);const data=await fileData(f);clearWallpaperSelection();show(data);prefs.backgroundMode='image';savePrefs();scheduleWallpaper();try{localStorage.setItem(key,data)}catch{alert(tr('Фон установлен до закрытия вкладки: файл слишком большой для сохранения.'));}}catch{alert(tr('Недопустимый формат или размер изображения'));}});document.getElementById('reset').addEventListener('click',()=>{localStorage.removeItem(key);show('');prefs.backgroundMode='image';prefs.rotate=false;prefs.wallpaperTimer=false;savePrefs();scheduleWallpaper();enqueueWallpaper(async()=>{await collection([]);clearWallpaperSelection();await renderGallery();});});
+const key='dual-search-background',settingsKey='dual-search-settings',logoKey='dual-search-custom-logo',revisionKey='dual-search-wallpaper-revision';let currentBackground='';function show(data){currentBackground=data||'';document.documentElement.style.setProperty('--wallpaper-image',data?`url("${data}")`:'linear-gradient(170deg,#403047,#b65468 52%,#efa04c)');}try{show(localStorage.getItem(key))}catch(e){}document.getElementById('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(!imageTypes.includes(f.type)||f.size>20*1024*1024)throw Error('image');await validateImageBlob(f);const data=await fileData(f);await enqueueWallpaper(async()=>{clearWallpaperSelection();show(data);prefs.backgroundMode='image';savePrefs();scheduleWallpaper();try{localStorage.setItem(key,data)}catch{alert(tr('Фон установлен до закрытия вкладки: файл слишком большой для сохранения.'));}await renderGallery();});}catch{alert(tr('Недопустимый формат или размер изображения'));}});document.getElementById('reset').addEventListener('click',()=>enqueueWallpaper(async()=>{await collection([]);localStorage.removeItem(key);clearWallpaperSelection();show('');prefs.backgroundMode='image';prefs.rotate=false;prefs.wallpaperTimer=false;savePrefs();scheduleWallpaper();await renderGallery();}));
 
 let prefs=structuredClone(defaults);
 try{const s=JSON.parse(localStorage.getItem('dual-search-settings'));if(s)prefs=normalize(s);}catch{}
@@ -16,7 +16,7 @@ function captureText(){
  for(const el of document.querySelectorAll('[aria-label],[placeholder],[title]')){if(el.closest('main form,#picker,#serviceSettings,#wallpaperGallery'))continue;for(const attr of ['aria-label','placeholder','title']){const t=el.getAttribute(attr);if(t&&Object.hasOwn(translations,t))staticAttrs.push([el,attr,t]);}}
 }
 function localize(){
- const en=english();document.documentElement.lang=en?'en':'ru';document.title=tr('Новая вкладка');
+ const en=english();document.documentElement.lang=en?'en':'ru';document.title=tr('Новая вкладка');document.getElementById('wallpaperGallery').setAttribute('aria-label',tr('Коллекция обоев'));
  for(const [node,originalText,t] of staticText){const value=originalText.replace(t,tr(t));if(node.nodeValue!==value)node.nodeValue=value;}
  for(const [el,attr,t] of staticAttrs){const value=tr(t);if(el.getAttribute(attr)!==value)el.setAttribute(attr,value);}
  forms.forEach((f,i)=>{const label=(en?'Search: ':'Запрос: ')+names[i];if(original[i]!==label){original[i]=label;f.elements.q.placeholder=label;}f.elements.q.setAttribute('aria-label',label);f.querySelector('button').setAttribute('aria-label',(en?'Open ':'Открыть ')+names[i]);});
@@ -48,7 +48,7 @@ document.getElementById('export').onclick=()=>{const url=URL.createObjectURL(new
 document.getElementById('import').onchange=async e=>{try{const file=e.target.files[0];if(!file||file.size>10*1024*1024)throw Error('size');const s=JSON.parse(await file.text());if(!s||!Array.isArray(s.order))throw Error();const next=normalize(s);await validateSettingsIcons(next);prefs=next;build();savePrefs();scheduleWallpaper();}catch{alert(tr('Некорректный файл настроек'));}};
 document.getElementById('customLogoFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!['image/png','image/webp','image/svg+xml'].includes(f.type)||f.size>2000000)throw Error();const url=URL.createObjectURL(f);try{const img=new Image();img.src=url;await img.decode();validateImageDimensions(img.naturalWidth,img.naturalHeight);const canvas=document.createElement('canvas');const scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);localStorage.setItem('dual-search-custom-logo',canvas.toDataURL('image/png'));}finally{URL.revokeObjectURL(url);}prefs.logoMode='custom';savePrefs();}catch{alert(tr('Не удалось загрузить логотип. Используйте PNG, WebP или SVG до 2 МБ.'));}finally{e.target.value='';}};document.getElementById('clearLogo').onclick=()=>{localStorage.removeItem('dual-search-custom-logo');prefs.logoMode='browser';savePrefs();};applyPrefs();let tick=0;setInterval(()=>{if(document.hidden)return;tick++;forms.forEach((f,i)=>{if(f.hidden)return;const el=f.elements.q;if(prefs.disabledMotion.includes(i)||!prefs.typing||!prefs.motion||matchMedia('(prefers-reduced-motion: reduce)').matches||document.activeElement===el||el.value){if(el.placeholder!==original[i])el.placeholder=original[i];return;}const t=tick%100;const hint=t<30?original[i]:((prefs.language==='en'||(prefs.language==='auto'&&!navigator.language.toLowerCase().startsWith('ru'))?'Ask ':'Спросите ')+names[i]).slice(0,t-30);if(el.placeholder!==hint)el.placeholder=hint;});},100);
 const dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('dual-search-wallpapers',1);req.onupgradeneeded=()=>req.result.createObjectStore('images');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
-async function collection(files){const db=await dbPromise;return new Promise((resolve,reject)=>{const tx=db.transaction('images',files?'readwrite':'readonly');const store=tx.objectStore('images');const req=files?store.put(files,'all'):store.get('all');tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('transaction aborted'));});}
+async function collection(files){const db=await dbPromise;return new Promise((resolve,reject)=>{const tx=db.transaction('images',files?'readwrite':'readonly');const store=tx.objectStore('images');const req=files?store.put(files,'all'):store.get('all');tx.oncomplete=()=>{if(files){try{localStorage.setItem(revisionKey,crypto.randomUUID());}catch{}}resolve(req.result);};tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('transaction aborted'));});}
 
 let wallpaperURL, wallpaperTimeout, wallpaperQueue=Promise.resolve(), galleryGeneration=0;
 const selectionKey='dual-search-wallpaper-selection';
@@ -57,8 +57,9 @@ let thumbnailURLs=[];
 function selection(){try{return localStorage.getItem(selectionKey)||'';}catch{return '';}}
 function releaseWallpaperURL(){if(wallpaperURL){URL.revokeObjectURL(wallpaperURL);wallpaperURL=undefined;}}
 function clearWallpaperSelection(){try{localStorage.removeItem(selectionKey);}catch{}releaseWallpaperURL();}
-function displayWallpaper(file){clearWallpaperSelection();wallpaperURL=URL.createObjectURL(file);show(wallpaperURL);try{localStorage.setItem(selectionKey,wallpaperId(file));}catch{}}
-function enqueueWallpaper(task){wallpaperQueue=wallpaperQueue.then(task).catch(()=>{status.textContent=tr('Не удалось выполнить операцию с обоями.');});return wallpaperQueue;}
+function showWallpaper(file){releaseWallpaperURL();wallpaperURL=URL.createObjectURL(file);show(wallpaperURL);}
+function displayWallpaper(file){showWallpaper(file);try{localStorage.setItem(selectionKey,wallpaperId(file));}catch{}}
+function enqueueWallpaper(task){wallpaperQueue=wallpaperQueue.then(()=>withWallpaperLock(navigator.locks,task)).catch(()=>{status.textContent=tr('Не удалось выполнить операцию с обоями.');});return wallpaperQueue;}
 async function renderGallery(){
  if(!dialog.open)return;
  const generation=++galleryGeneration;
@@ -77,10 +78,10 @@ async function renderGallery(){
  if(!files.length)gallery.textContent=tr('Коллекция пуста.');
 }
 async function advanceWallpaper(){const files=await collection()||[];if(!files.length)return;const index=files.findIndex(f=>wallpaperId(f)===selection());let next=0;if(prefs.wallpaperOrder==='sequential')next=(index+1)%files.length;else if(files.length>1&&index>=0)next=(index+1+Math.floor(Math.random()*(files.length-1)))%files.length;else next=Math.floor(Math.random()*files.length);displayWallpaper(files[next]);if(dialog.open)await renderGallery();}
-function scheduleWallpaper(){clearTimeout(wallpaperTimeout);document.getElementById('wallpaperInterval').textContent=prefs.wallpaperMinutes+(english()?' min':' мин');if(prefs.wallpaperTimer&&prefs.backgroundMode==='image')wallpaperTimeout=setTimeout(()=>{enqueueWallpaper(advanceWallpaper).then(scheduleWallpaper);},prefs.wallpaperMinutes*60000);}
+function scheduleWallpaper(){clearTimeout(wallpaperTimeout);document.getElementById('wallpaperInterval').textContent=prefs.wallpaperMinutes+(english()?' min':' мин');if(!document.hidden&&prefs.wallpaperTimer&&prefs.backgroundMode==='image')wallpaperTimeout=setTimeout(()=>{enqueueWallpaper(async()=>{if(!document.hidden)await advanceWallpaper();}).then(scheduleWallpaper);},prefs.wallpaperMinutes*60000);}
 document.getElementById('wallpapers').onchange=e=>{const added=[...e.target.files];e.target.value='';if(!added.length)return;if(added.length>200||added.some(f=>!imageTypes.includes(f.type)||!f.size||f.size>20*1024*1024)){alert(tr('Недопустимый формат или размер изображения'));return;}enqueueWallpaper(async()=>{const existing=await collection()||[];const identities=new Set(existing.map(wallpaperId));const merged=[...existing];const fresh=[];for(const f of added){const id=wallpaperId(f);if(!identities.has(id)){identities.add(id);merged.push(f);fresh.push(f);}}if(merged.length>200||merged.reduce((n,f)=>n+f.size,0)>60*1024*1024)throw Error('collection limit');try{for(const f of fresh)await validateImageBlob(f);}catch{alert(tr('Недопустимый формат или размер изображения'));return;}await collection(merged);if(!selection())displayWallpaper(added[0]);prefs.backgroundMode='image';savePrefs();scheduleWallpaper();await renderGallery();});};
 document.getElementById('nextWallpaper').onclick=()=>enqueueWallpaper(async()=>{prefs.backgroundMode='image';savePrefs();await advanceWallpaper();scheduleWallpaper();});
-enqueueWallpaper(async()=>{const files=await collection()||[];if(prefs.rotate&&prefs.backgroundMode==='image')await advanceWallpaper();else{const chosen=files.find(f=>wallpaperId(f)===selection());if(chosen)displayWallpaper(chosen);}scheduleWallpaper();});
+enqueueWallpaper(async()=>{const files=await collection()||[];if(prefs.rotate&&prefs.backgroundMode==='image')await advanceWallpaper();else{const chosen=files.find(f=>wallpaperId(f)===selection());if(chosen)showWallpaper(chosen);}scheduleWallpaper();});
 dialog.addEventListener('close',()=>{if(dialog.open)return;galleryGeneration++;thumbnailURLs.forEach(u=>URL.revokeObjectURL(u));thumbnailURLs=[];gallery.replaceChildren();list.replaceChildren();});
 
 const settingsNav=document.getElementById('settingsNav');settingsNav.addEventListener('click',e=>{const b=e.target.closest('button[data-section]');if(!b)return;for(const tab of settingsNav.querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab===b));for(const panel of dialog.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==b.dataset.section;});
@@ -91,3 +92,43 @@ document.addEventListener('keydown',e=>{if(!prefs.shortcuts||!e.altKey||e.ctrlKe
 function fileData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file);});}
 document.getElementById('fullExport').onclick=()=>enqueueWallpaper(async()=>{const files=await collection()||[];if(files.reduce((n,f)=>n+f.size,0)>60*1024*1024)throw Error('backup size');const wallpapers=await Promise.all(files.map(async f=>({name:f.name,lastModified:f.lastModified,data:await fileData(f)})));const data=JSON.stringify({format:'ai-search-backup',version:1,settings:prefs,wallpapers,selected:selection(),background:localStorage.getItem(key),logo:localStorage.getItem('dual-search-custom-logo')});const blob=new Blob([data],{type:'application/json'});if(blob.size>backupLimit)throw Error('backup size');const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ai-search-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 document.getElementById('fullImport').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>backupLimit)throw Error('size');const {next,images,background,logo,chosen,selected}=await parseBackup(JSON.parse(await file.text()));if(!confirm(tr('Заменить текущие настройки, логотип и коллекцию обоев?')))return;await enqueueWallpaper(async()=>{try{await restoreBackupStorage(collection,localStorage,images,[[key,background],['dual-search-custom-logo',logo],['dual-search-settings',JSON.stringify(next)],[selectionKey,selected]]);}catch(err){if(err.rollbackIncomplete)alert(english()?'Restore failed and rollback was incomplete. Keep your backup file.':'Восстановление не удалось, откат выполнен не полностью. Сохраните файл резервной копии.');throw err;}prefs=next;releaseWallpaperURL();if(chosen){wallpaperURL=URL.createObjectURL(chosen);show(wallpaperURL);}else show(background||'');build();applyPrefs();scheduleWallpaper();await renderGallery();status.textContent=tr('Резервная копия восстановлена');});}catch{alert(tr('Некорректная или слишком большая резервная копия'));}};
+
+// Other tabs may change preferences, selection, background, or the collection.
+const pendingStorageKeys=new Set();
+let storageRefreshQueued=false;
+function refreshRemotePrefs(){
+ const raw=localStorage.getItem(settingsKey);
+ const next=normalize(raw?JSON.parse(raw):{});
+ if(JSON.stringify(next.custom)!==JSON.stringify(prefs.custom)){
+  const previous=[...catalog,...prefs.custom];
+  const queries=new Map(previous.map((service,i)=>[JSON.stringify([service.name,service.url]),forms[i]?.elements.q.value||'']));
+  const active=previous.find((_,i)=>forms[i]?.elements.q===document.activeElement);
+  prefs=next;build();
+  [...catalog,...prefs.custom].forEach((service,i)=>{
+   const id=JSON.stringify([service.name,service.url]);
+   forms[i].elements.q.value=queries.get(id)||'';
+   if(active&&active.name===service.name&&active.url===service.url)forms[i].elements.q.focus();
+  });
+ }else prefs=next;
+}
+window.addEventListener('storage',event=>{
+ if(event.storageArea!==localStorage||![null,settingsKey,logoKey,key,selectionKey,revisionKey].includes(event.key))return;
+ pendingStorageKeys.add(event.key);
+ if(storageRefreshQueued)return;
+ storageRefreshQueued=true;
+ enqueueWallpaper(async()=>{
+  storageRefreshQueued=false;
+  const changed=new Set(pendingStorageKeys);pendingStorageKeys.clear();
+  const all=changed.has(null);
+  if(all||changed.has(settingsKey)){
+   refreshRemotePrefs();applyPrefs();scheduleWallpaper();
+  }else if(changed.has(logoKey))applyPrefs();
+  if(all||changed.has(key)||changed.has(selectionKey)||changed.has(revisionKey)){
+   const files=await collection()||[];
+   const chosen=files.find(f=>wallpaperId(f)===selection());
+   if(chosen)showWallpaper(chosen);else{releaseWallpaperURL();show(localStorage.getItem(key)||'');}
+  }
+  if(dialog.open)await renderGallery();
+ });
+});
+document.addEventListener('visibilitychange',scheduleWallpaper);

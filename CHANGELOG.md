@@ -14,6 +14,9 @@
 
 - Extract and test backup storage rollback, including failures at every write and incomplete rollback reporting. Validate imported custom service icon payloads and check literal translation keys automatically.
 
+- Synchronize persisted preferences, selected wallpaper and gallery changes across open tabs; serialize collection operations with Web Locks when available. Pause scheduled rotation in hidden tabs.
+- Localize background fit options, automatic language option and gallery accessible name.
+
 ## 1.6.0 — Released (2026-12-29)
 - Expanded catalog to 20 services; custom services, icons, order and opening modes.
 - Added appearance presets, animation controls and per-service glow settings.

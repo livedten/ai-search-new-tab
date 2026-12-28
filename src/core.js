@@ -57,3 +57,8 @@ async function restoreBackupStorage(collection,storage,images,entries){
   throw error;
  }
 }
+
+// Web Locks serialize read/modify/write operations across extension tabs when supported.
+function withWallpaperLock(locks,task){
+ return locks&&typeof locks.request==='function'?locks.request('ai-search-wallpapers',task):Promise.resolve().then(task);
+}
