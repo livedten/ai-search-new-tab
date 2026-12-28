@@ -4,8 +4,8 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../src/core.js'), 'utf8');
 const sandbox = vm.createContext({ structuredClone, URL, Blob, File, atob, Uint8Array, createImageBitmap: async () => ({width:sandbox.__bitmapWidth||1,height:sandbox.__bitmapHeight||1,close(){sandbox.__bitmapClosed=(sandbox.__bitmapClosed||0)+1;}}) });
-vm.runInContext(source + '\nObject.assign(globalThis, { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob });', sandbox);
-const { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob } = sandbox;
+vm.runInContext(source + '\nObject.assign(globalThis, { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob, restoreBackupStorage, validateSettingsIcons });', sandbox);
+const { catalog, defaults, normalize, safeService, parseBackup, wallpaperId, maxImagePixels, validateImageDimensions, validateImageBlob, restoreBackupStorage, validateSettingsIcons } = sandbox;
 const plain = value => JSON.parse(JSON.stringify(value));
 const image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=';
 const custom = name => ({ name, url: 'https://example.org/?q=%s' });
@@ -59,4 +59,58 @@ test('rejects undecodable and empty images', async () => {
 test('the full import handler awaits asynchronous backup validation', () => {
   const app = fs.readFileSync(require('node:path').join(__dirname, '../src/app.js'), 'utf8');
   assert.match(app, /const \{next,images,background,logo,chosen,selected\}=await parseBackup\(/);
+});
+
+function storageFixture(fails = () => false, failCollection = () => false) {
+  const values = new Map([['background','old'], ['settings','old-settings'], ['logo','']]);
+  let images = ['old-image'], writes=0, collectionWrites=0;
+  const attempts = [];
+  const storage = {
+    getItem: key => values.has(key) ? values.get(key) : null,
+    setItem(key,value){attempts.push(key);if(fails(++writes,key))throw Error('quota');values.set(key,value);},
+    removeItem(key){attempts.push(key);if(fails(++writes,key))throw Error('quota');values.delete(key);}
+  };
+  const collection=async next=>{
+    if(next===undefined)return images;
+    if(failCollection(++collectionWrites))throw Error('indexeddb');
+    images=next;
+  };
+  return {values, storage, collection, attempts, images:()=>images};
+}
+const replacement=[['background','new'],['settings','new-settings'],['logo',null],['selection','new-image']];
+test('commits backup data and removes absent values', async () => {
+  const f=storageFixture();
+  await restoreBackupStorage(f.collection,f.storage,['new-image'],replacement);
+  assert.deepEqual(f.images(),['new-image']);
+  assert.deepEqual([...f.values],[['background','new'],['settings','new-settings'],['selection','new-image']]);
+});
+test('rolls back after a failure at every persistence step', async () => {
+  for(let position=0;position<=replacement.length;position++){
+    const f=storageFixture(n=>n===position,n=>position===0&&n===1);
+    await assert.rejects(restoreBackupStorage(f.collection,f.storage,['new-image'],replacement),error=>error.rollbackIncomplete===false);
+    assert.deepEqual(f.images(),['old-image']);
+    assert.deepEqual([...f.values],[['background','old'],['settings','old-settings'],['logo','']]);
+  }
+});
+test('attempts every remaining rollback even if one rollback write and IndexedDB fail', async () => {
+  const f=storageFixture(n=>n===2||n===3,n=>n===2);
+  await assert.rejects(restoreBackupStorage(f.collection,f.storage,['new-image'],replacement),error=>error.rollbackIncomplete===true);
+  assert.deepEqual(f.attempts,['background','settings','background','settings','logo','selection']);
+  assert.equal(f.values.get('settings'),'old-settings');
+});
+test('rejects undecodable custom icons in settings and full backup imports', async () => {
+  const prior=sandbox.createImageBitmap;
+  try {
+    sandbox.createImageBitmap=async()=>{throw Error('decode failure');};
+    const settings={order:defaults.order,custom:[{...custom('Icon'),icon:image}]};
+    await assert.rejects(validateSettingsIcons(normalize(settings)),/image decode or dimensions/);
+    await assert.rejects(parseBackup(backup({settings})),/image decode or dimensions/);
+  } finally { sandbox.createImageBitmap=prior; }
+});
+test('every literal translation key in app.js is defined', () => {
+  const app=fs.readFileSync(require('node:path').join(__dirname,'../src/app.js'),'utf8');
+  const begin=app.indexOf('const translations=');
+  const end=app.indexOf('const staticText=',begin);
+  const translations=vm.runInNewContext(app.slice(begin,end)+'\ntranslations;');
+  for(const m of app.matchAll(/\btr\((['"])(.*?)\1\)/g))assert.ok(Object.hasOwn(translations,m[2]),m[2]);
 });

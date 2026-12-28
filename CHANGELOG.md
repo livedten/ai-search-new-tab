@@ -12,6 +12,8 @@
 - Apply decoded dimension checks to direct wallpaper, custom logo and custom service icon uploads; preserve SVG uploads through the existing image-to-PNG path.
 - Await full-backup image validation before confirmation or storage changes.
 
+- Extract and test backup storage rollback, including failures at every write and incomplete rollback reporting. Validate imported custom service icon payloads and check literal translation keys automatically.
+
 ## 1.6.0 — Released (2026-12-29)
 - Expanded catalog to 20 services; custom services, icons, order and opening modes.
 - Added appearance presets, animation controls and per-service glow settings.

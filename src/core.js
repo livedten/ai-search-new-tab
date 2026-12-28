@@ -28,6 +28,32 @@ async function parseBackup(b){
  const imageBlobs=[...images];if(background!==null&&background!==''){const img=decodeBackupImage(background);if(!img.size||img.size>20*1024*1024)throw Error('background size');imageBlobs.push(img);}if(logo!==null&&logo!==''){const img=decodeBackupImage(logo);if(img.type!=='image/png'||!img.size||img.size>2000000)throw Error('logo');imageBlobs.push(img);}
  if(b.selected!=null&&typeof b.selected!=='string')throw Error('selection');
  for(const blob of imageBlobs)await validateImageBlob(blob);
+ await validateSettingsIcons(next);
  const chosen=images.find(f=>wallpaperId(f)===b.selected);
  return {next,images,background:background||null,logo:logo||null,chosen,selected:chosen?wallpaperId(chosen):null};
+}
+
+async function validateSettingsIcons(settings){
+ for(const service of settings.custom){
+  if(service.icon)await validateImageBlob(decodeBackupImage(service.icon));
+ }
+}
+async function restoreBackupStorage(collection,storage,images,entries){
+ // Snapshot all persistent values before the first write.
+ const old=await collection()||[];
+ const previous=entries.map(([key])=>[key,storage.getItem(key)]);
+ const write=(key,value)=>value===null?storage.removeItem(key):storage.setItem(key,value);
+ try{
+  await collection(images);
+  for(const [key,value] of entries)write(key,value);
+ }catch(cause){
+  let rollbackIncomplete=false;
+  try{await collection(old);}catch{rollbackIncomplete=true;}
+  for(const [key,value] of previous){
+   try{write(key,value);}catch{rollbackIncomplete=true;}
+  }
+  const error=new Error('backup storage restore failed',{cause});
+  error.rollbackIncomplete=rollbackIncomplete;
+  throw error;
+ }
 }
