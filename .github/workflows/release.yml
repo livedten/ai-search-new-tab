@@ -1,6 +1,11 @@
 name: Build unsigned candidate
 on:
   workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - 'src/**'
+      - '.github/workflows/release.yml'
 permissions:
   contents: read
 jobs:
