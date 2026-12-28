@@ -8,4 +8,7 @@
 - Added partial RU/EN localization and narrow-screen layout.
 - Added import validation and resource limits.
 - Added CI and unsigned candidate packaging workflows.
-- Maintainer reported successful manual Firefox operation; automated validation and third-party asset clearance pending.
+- User confirmed 26 initial manual Firefox checks and 10 acceptance checks of the packaged unsigned XPI.
+- CI and candidate packaging passed for commit 10f3bda; web-ext lint reported no errors, warnings or notices in the verified CI run.
+- User verified both package SHA-256 checksums against SHA256SUMS.txt.
+- Third-party asset clearance, complete localization and comprehensive security audit remain pending.
