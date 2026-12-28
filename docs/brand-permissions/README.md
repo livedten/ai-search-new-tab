@@ -1,0 +1,16 @@
+# Brand permission records
+
+This folder stores request records, reconstructed reference letters and evidence of replies for third-party marks used by AI Search New Tab.
+
+| Provider / asset | Destination | Current status |
+| --- | --- | --- |
+| Mozilla / Firefox | trademark-permissions@mozilla.com | Maintainer reported sent; exact sent copy and response not archived. See [record](mozilla-firefox.md). |
+| LobeHub / Lobe Icons | https://github.com/lobehub/lobe-icons | Repository MIT license checked; no separate request sent or required conclusion recorded. Per-brand mark rights remain to be checked. |
+| DuckDuckGo / Simple Icons icon | https://github.com/simple-icons/simple-icons | No permission request evidenced. Icon-level rights and DuckDuckGo brand terms require checking. |
+
+## Rules for maintaining this register
+- Never mark a request as sent unless there is a sent-message record or explicit maintainer confirmation.
+- Never mark permission as granted without a written response or clearly applicable published permission.
+- Keep original .eml files and attachments unchanged; redact private addresses only in public copies.
+- Store the recipient, sender, sent date, Message-ID, attachments, response date and exact conditions.
+- A reconstructed letter is a reference template, not proof of what was actually sent.
