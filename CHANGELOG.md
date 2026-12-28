@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 — Unreleased
+- Separate settings and backup validation from the interface; add automated regression tests.
+- Preserve custom service order, visibility, selection, animation colors and opening modes when malformed imported services are discarded.
+- Avoid building service settings while the dialog is closed; reduce redundant form and placeholder updates.
+- Simplify bilingual text initialization; refresh gallery labels and timer units on language changes.
+- Validate backup payloads before writes and include selected wallpaper identity in the storage rollback boundary.
+- Run regression tests in both validation and unsigned candidate workflows.
+
 ## 1.6.0 — Released (2026-12-29)
 - Expanded catalog to 20 services; custom services, icons, order and opening modes.
 - Added appearance presets, animation controls and per-service glow settings.

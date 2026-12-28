@@ -21,7 +21,9 @@ foreach ($name in $names) {
         foreach ($entry in $zip.Entries) {
             if ($entry.FullName -match '(^[/\\]|^[A-Za-z]:|(^|[/\\])\.\.([/\\]|$))') { throw 'Unsafe archive path' }
         }
-        foreach ($required in @('app.js','index.html','style.css')) {
+        $requiredFiles = @('app.js','index.html','style.css')
+        if ([version]$Version -ge [version]'1.7.0') { $requiredFiles += 'core.js' }
+        foreach ($required in $requiredFiles) {
             if (-not $zip.GetEntry($required)) { throw "Missing $required" }
         }
     } finally { $zip.Dispose() }
