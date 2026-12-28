@@ -12,3 +12,5 @@ form{margin:var(--spacing,16px) 0;border-radius:var(--radius,28px)}main[data-lay
 h1 img{width:var(--logo-size,80px);height:var(--logo-size,80px)}
 
 h1 img{object-fit:contain}h1[hidden],#firefoxName[hidden]{display:none!important}.header-mono{filter:grayscale(1)}
+
+main .service-icon{width:var(--service-icon-size,28px);height:var(--service-icon-size,28px);flex-shrink:0}main[data-icons=mono] img.service-icon{filter:brightness(0) invert(1)}body[data-theme=light] main[data-icons=mono] img.service-icon{filter:brightness(0)}@media(prefers-color-scheme:light){body[data-theme=auto] main[data-icons=mono] img.service-icon{filter:brightness(0)}}.setting-row input[type=color]{width:28px;height:26px;padding:0;flex:none}
