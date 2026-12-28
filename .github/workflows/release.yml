@@ -24,8 +24,19 @@ jobs:
           git -c "http.extraHeader=Authorization: Basic $auth" fetch --no-tags origin "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
       - run: node --check src/app.js
-      - run: mkdir -p dist && (cd src && zip -qr ../dist/ai-search-new-tab.zip .) && cp dist/ai-search-new-tab.zip dist/ai-search-new-tab-unsigned.xpi
+      - run: python -m json.tool src/manifest.json > /dev/null
+      - run: npx --yes web-ext@8 lint --source-dir src
+      - name: Package and checksum unsigned candidate
+        run: |
+          version=$(node -p "require('./src/manifest.json').version")
+          mkdir -p dist
+          (cd src && zip -qr "../dist/ai-search-new-tab-v$version.zip" .)
+          cp "dist/ai-search-new-tab-v$version.zip" "dist/ai-search-new-tab-v$version-unsigned.xpi"
+          (cd dist && sha256sum *.zip *.xpi > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned-candidate
