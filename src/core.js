@@ -5,7 +5,17 @@ function normalize(s){if(!s||typeof s!=='object'||Array.isArray(s))s={};const p=
 const backupLimit=100*1024*1024;
 const imageTypes=['image/jpeg','image/png','image/webp','image/gif','image/avif','image/bmp'];
 const maxImagePixels=40_000_000;
-async function validateImageBlob(blob){if(!blob||!Number.isSafeInteger(blob.size)||blob.size<=0)throw Error('image size');let bitmap;try{bitmap=await createImageBitmap(blob);if(!bitmap||!Number.isSafeInteger(bitmap.width)||!Number.isSafeInteger(bitmap.height)||bitmap.width<1||bitmap.height<1||!Number.isSafeInteger(bitmap.width*bitmap.height)||bitmap.width*bitmap.height>maxImagePixels)throw Error('image dimensions');}catch(error){throw Error('image decode or dimensions',{cause:error});}finally{if(bitmap&&typeof bitmap.close==='function')bitmap.close();}return blob;}
+function validateImageDimensions(width,height){
+ if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||!Number.isSafeInteger(width*height)||width*height>maxImagePixels)throw Error('image dimensions');
+}
+async function validateImageBlob(blob){
+ if(!blob||!Number.isSafeInteger(blob.size)||blob.size<=0)throw Error('image size');
+ let bitmap;
+ try{bitmap=await createImageBitmap(blob);validateImageDimensions(bitmap.width,bitmap.height);}
+ catch(error){throw Error('image decode or dimensions',{cause:error});}
+ finally{if(bitmap&&typeof bitmap.close==='function')bitmap.close();}
+ return blob;
+}
 function decodeBackupImage(data){if(typeof data!=='string')throw Error('image');const m=/^data:(image\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)$/i.exec(data);if(!m||!imageTypes.includes(m[1]))throw Error('image type');const raw=atob(m[2]);return new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:m[1]});}
 function wallpaperId(file){return JSON.stringify([file.name,file.size,file.lastModified,file.type]);}
 async function parseBackup(b){
@@ -17,7 +27,7 @@ async function parseBackup(b){
  const background=b.background??null,logo=b.logo??null;
  const imageBlobs=[...images];if(background!==null&&background!==''){const img=decodeBackupImage(background);if(!img.size||img.size>20*1024*1024)throw Error('background size');imageBlobs.push(img);}if(logo!==null&&logo!==''){const img=decodeBackupImage(logo);if(img.type!=='image/png'||!img.size||img.size>2000000)throw Error('logo');imageBlobs.push(img);}
  if(b.selected!=null&&typeof b.selected!=='string')throw Error('selection');
- await Promise.all(imageBlobs.map(validateImageBlob));
+ for(const blob of imageBlobs)await validateImageBlob(blob);
  const chosen=images.find(f=>wallpaperId(f)===b.selected);
  return {next,images,background:background||null,logo:logo||null,chosen,selected:chosen?wallpaperId(chosen):null};
 }

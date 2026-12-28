@@ -7,7 +7,10 @@
 - Simplify bilingual text initialization; refresh gallery labels and timer units on language changes.
 - Validate backup payloads before writes and include selected wallpaper identity in the storage rollback boundary.
 - Run regression tests in both validation and unsigned candidate workflows.
-- Second iteration: validate decoded image dimensions in full backups, enforce a 40-megapixel ceiling and release ImageBitmap resources after validation; add boundary and decode-failure tests.
+- Second iteration: validate decoded image dimensions in full backups, enforce a 40-megapixel ceiling and release ImageBitmap resources after validation; add exact-boundary, decode-failure and sequential-decoding tests.
+
+- Apply decoded dimension checks to direct wallpaper, custom logo and custom service icon uploads; preserve SVG uploads through the existing image-to-PNG path.
+- Await full-backup image validation before confirmation or storage changes.
 
 ## 1.6.0 — Released (2026-12-29)
 - Expanded catalog to 20 services; custom services, icons, order and opening modes.
