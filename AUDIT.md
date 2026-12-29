@@ -40,3 +40,6 @@ Version 1.6.0 was published at the maintainer's explicit direction while third-p
 
 ## v1.8.0 — accepted RC3 evidence (2026-12-30)
 See [release preparation and acceptance record](docs/v1.8.0-release-preparation.md) for the frozen source, checksums, 38 automated tests and maintainer-reported 22/22 Firefox acceptance. The v1.7.0 baseline adds image dimension bounds and cross-tab synchronization with Web Locks when supported; risks of decoder allocation, quota/rollback failures and fallback operation remain. No independent manual runtime test, exhaustive security audit, signature or new trademark clearance is claimed. Stable v1.6.0 remains unchanged.
+
+## v1.8.0 signed candidate
+The AMO versions screenshot shows v1.8.0 approved on 2026-12-29, with 0 validation errors and 0 warnings. The maintainer reported downloading the signed XPI, successful installation and operation in normal Firefox, SHA-256 `32aeabe433c265efe9cc3521ff0a5c5a3ff3811639281f2272c1d26a7a6efd44`, 126269 bytes. Signed file payload comparison and independent hash/signature verification have not yet been performed; approval and installation are maintainer-supplied evidence. Trademark permission remains unconfirmed.
