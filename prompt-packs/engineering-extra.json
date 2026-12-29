@@ -1,0 +1,70 @@
+{
+  "format": "ai-search-prompt-pack",
+  "version": 1,
+  "id": "engineering-extra",
+  "name": "Инженерия: расширенный набор / Engineering advanced",
+  "revision": "1.0.0",
+  "license": "MIT",
+  "items": [
+    {
+      "id": "load-cases",
+      "title": "Расчётные случаи / Load cases",
+      "body": "Перечисли возможные рабочие и предельные расчётные случаи. Для каждого укажи исходные данные, допущения и необходимые подтверждения. Не назначай коэффициенты без основания.\n\nЗадача: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "design-trace",
+      "title": "Прослеживаемость требований / Design traceability",
+      "body": "Свяжи каждое исходное требование с конкретным конструкторским решением и способом проверки. Отметь непроверенные условия.\n\nЗадача: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "assembly-review",
+      "title": "Анализ сборки / Assembly review",
+      "body": "Проверь доступность крепежа, порядок сборки, оснастку и обслуживание. Опиши потенциальные конфликты и способы их проверки.\n\nЗадача: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "sw-feature-review",
+      "title": "SOLIDWORKS: дерево построения",
+      "body": "Предложи устойчивую структуру дерева построения и зависимостей. Укажи риски циклических ссылок, перестроения и потери параметрических связей.\n\nЗадача: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "sw-macro-tests",
+      "title": "SOLIDWORKS VBA: матрица испытаний",
+      "body": "Составь матрицу испытаний макроса для детали, сборки и чертежа с учётом состояний документов, режима чтения, отмены и ошибок API.\n\nЗадача: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "calculation-review",
+      "title": "Calculation verification",
+      "body": "Create an independent calculation verification checklist covering inputs, units, boundary conditions, assumptions and numerical plausibility. Do not invent missing values.\n\nTask: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "drawing-release",
+      "title": "Drawing release checklist",
+      "body": "Identify required dimensions, tolerances, material data, revision information and document checks before releasing a drawing. Distinguish mandatory and context-dependent items.\n\nTask: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "supplier-questions",
+      "title": "Supplier technical questions",
+      "body": "Draft precise questions for a supplier covering operating conditions, interfaces, documentation, acceptance and warranty assumptions. Avoid unsupported requirements.\n\nTask: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "change-impact",
+      "title": "Оценка влияния изменения / Change impact",
+      "body": "Оцени, какие детали, документы, сопряжения, закупки и испытания затрагивает изменение. Составь перечень проверок перед выпуском.\n\nЗадача: {{query}}",
+      "category": "engineering"
+    },
+    {
+      "id": "test-evidence",
+      "title": "Evidence record / Запись испытаний",
+      "body": "Prepare a test evidence record with procedure, measured values, instrumentation, deviations, acceptance criteria and an explicit conclusion pending missing data.\n\nTask: {{query}}",
+      "category": "engineering"
+    }
+  ]
+}
