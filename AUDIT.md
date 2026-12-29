@@ -37,3 +37,6 @@ Version 1.6.0 was published at the maintainer's explicit direction while third-p
 4. Install the signed file in standard Firefox and test it.
 5. Publish the signed XPI alongside the original artifacts and a checksum file covering all packages. Keep the tag unchanged when adding signed assets to an existing release.
 6. Update bilingual installation instructions, changelog, audit and release notes; distinguish technical signing from trademark clearance.
+
+## v1.8.0 — accepted RC3 evidence (2026-12-30)
+See [release preparation and acceptance record](docs/v1.8.0-release-preparation.md) for the frozen source, checksums, 38 automated tests and maintainer-reported 22/22 Firefox acceptance. The v1.7.0 baseline adds image dimension bounds and cross-tab synchronization with Web Locks when supported; risks of decoder allocation, quota/rollback failures and fallback operation remain. No independent manual runtime test, exhaustive security audit, signature or new trademark clearance is claimed. Stable v1.6.0 remains unchanged.

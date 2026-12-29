@@ -1,13 +1,15 @@
 # Changelog
 
-## 1.8.0 — Unreleased / development candidate
+## 1.8.0 — Accepted RC3 / release preparation
 - Redesign settings as a responsive two-pane workspace with bilingual search, grouped controls, range readouts, a sample preview, an optional Focus preset and save feedback. Share light/dark/system surfaces with the prompt panel. Defer service and wallpaper rendering until needed.
 - Add lazy Prompt Pack Manager: preview text files (JSON/CSV/MD/TXT), filter and select entries, install/update/remove independent local collections with source metadata and an optional GitHub-only host grant.
 - Store packs in settings and full backup, preserve personal prompts and favorites during pack updates. Two original additional GitHub packs are distributed separately, outside the XPI.
 - Add an optional lazy-loaded prompt panel with an original 100-template RU/EN library, search, categories, favorites, a prompt builder and an introductory guide.
 - Add custom templates, collection import/export, quick actions and explicit dispatch to up to five selected services. Use clipboard fallback for services without supported query URLs or oversized URLs.
 - Include prompt preferences and template collections in the existing settings/full-backup format. Keep typed prompt queries transient; do not persist query history.
-- Add bounded validation and regression tests; no new permissions, runtime dependencies, server or API keys. Retain the accepted v1.7.0 development baseline separately.
+- Add bounded validation and regression tests; no new mandatory permissions, runtime dependencies, server or API keys. Retain the accepted v1.7.0 development baseline separately.
+
+- Maintainer reported all 22 Firefox acceptance checks passed on 2026-12-30. RC3: 38 automated tests; verified unsigned archives 111,773 bytes. Optional GitHub host grant; signing and asset clearance remain pending. See [release preparation and acceptance record](docs/v1.8.0-release-preparation.md).
 
 ## 1.7.0 — Unreleased
 - Separate settings and backup validation from the interface; add automated regression tests.

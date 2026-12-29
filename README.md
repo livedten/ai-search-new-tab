@@ -10,6 +10,12 @@ Independent customizable Firefox new-tab extension. [Русский](README.ru.m
 - Russian and English interface; exhaustive translation coverage still requires final review.
 - Settings JSON and full local backup including images.
 
+## v1.8.0 candidate (not yet a stable release)
+- Original bilingual 100-template prompt workspace with favorites, builder and explicit service dispatch.
+- Optional text/GitHub pack imports, responsive searchable settings and optional Focus preset.
+- Maintainer reported 22/22 Firefox acceptance checks passed. 38 automated tests passed; see [release preparation and acceptance record](docs/v1.8.0-release-preparation.md).
+- Stable installation remains v1.6.0 until signing and remaining release gates are complete.
+
 ## Installation (signed Firefox XPI)
 1. Open [release v1.6.0](https://github.com/livedten/ai-search-new-tab/releases/tag/v1.6.0) and download [the signed XPI](https://github.com/livedten/ai-search-new-tab/releases/download/v1.6.0/ai-search-new-tab-v1.6.0-signed.xpi).
 2. Optionally compare its SHA-256 with [SHA256SUMS.txt](https://github.com/livedten/ai-search-new-tab/releases/download/v1.6.0/SHA256SUMS.txt).
