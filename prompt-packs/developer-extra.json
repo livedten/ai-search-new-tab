@@ -1,0 +1,70 @@
+{
+  "format": "ai-search-prompt-pack",
+  "version": 1,
+  "id": "developer-extra",
+  "name": "Разработка: расширенный набор / Developer advanced",
+  "revision": "1.0.0",
+  "license": "MIT",
+  "items": [
+    {
+      "id": "repo-onboard",
+      "title": "Repository onboarding",
+      "body": "Inspect the project structure, establish the build and test commands, identify important design constraints and present a minimal implementation plan. Do not assume missing tooling.\n\nTask: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "regression-matrix",
+      "title": "Regression matrix",
+      "body": "List user-visible behavior affected by the change; define normal, boundary, failure and backwards-compatibility scenarios with expected outcomes.\n\nTask: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "permission-audit",
+      "title": "Permission audit",
+      "body": "Compare every requested permission with an explicit feature need. Prefer narrower scope and optional grants. Identify data flows, revocation behavior and residual risks.\n\nTask: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "schema-change",
+      "title": "Schema compatibility",
+      "body": "Design a backwards-compatible schema change, migration strategy and tests for malformed inputs, unknown fields and data restoration.\n\nTask: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "diff-provenance",
+      "title": "Diff provenance",
+      "body": "Review which files changed, why they changed, whether unrelated changes were retained and whether build artifacts correspond to the tested commit.\n\nTask: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "debug-repro",
+      "title": "Воспроизведение ошибки / Reproduction",
+      "body": "Выдели минимальный сценарий воспроизведения, входные данные, ожидаемое и фактическое поведение. Предложи способ фиксации причины и регрессионный тест.\n\nЗадача: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "ui-review",
+      "title": "Аудит интерфейса / UI review",
+      "body": "Проверь состояния пустого списка, ошибки, загрузки, клавиатурного фокуса, переключения языка и узкого экрана. Сохрани простой основной сценарий.\n\nЗадача: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "storage-review",
+      "title": "Проверка хранилища / Storage review",
+      "body": "Проверь ограничения размера, согласованность разных вкладок, импорт, откат, удаление и поведение при отказе записи.\n\nЗадача: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "release-evidence",
+      "title": "Release evidence",
+      "body": "Create a record of source commit, automated results, artifacts, checksums, manual acceptance and unverified assumptions. Do not claim tests that were not run.\n\nTask: {{query}}",
+      "category": "code"
+    },
+    {
+      "id": "maintenance",
+      "title": "Поддерживаемость / Maintainability",
+      "body": "Раздели обязательные исправления и необязательные улучшения. Предложи минимальные изменения, объясни компромиссы и составь план тестирования.\n\nЗадача: {{query}}",
+      "category": "code"
+    }
+  ]
+}

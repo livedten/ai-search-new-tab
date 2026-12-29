@@ -2,7 +2,7 @@ name: Build unsigned candidate
 on:
   workflow_dispatch:
   push:
-    branches: [develop]
+    branches: [develop, feature/v1.8.0-prompt-library]
     paths:
       - 'src/**'
       - '.github/workflows/release.yml'
@@ -34,6 +34,7 @@ jobs:
           node-version: 22
       - run: node --check src/core.js
       - run: node --check src/app.js
+      - run: for file in src/*.mjs; do node --check "$file" || exit; done
       - run: node --test tests/*.test.cjs
       - run: python -m json.tool src/manifest.json > /dev/null
       - run: npx --yes web-ext@8 lint --source-dir src

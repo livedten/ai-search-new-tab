@@ -10,9 +10,15 @@ Independent customizable Firefox new-tab extension. [Русский](README.ru.m
 - Russian and English interface; exhaustive translation coverage still requires final review.
 - Settings JSON and full local backup including images.
 
+## v1.8.0 — Focus Design
+- Original bilingual 100-template prompt workspace with favorites, builder and explicit service dispatch.
+- Optional text/GitHub pack imports, responsive searchable settings and optional Focus preset.
+- Maintainer reported 22/22 Firefox acceptance checks passed. 38 automated tests passed; see [release preparation and acceptance record](docs/v1.8.0-release-preparation.md).
+- AMO approved version 1.8.0 on 29 December 2026 with zero validation errors or warnings; the maintainer reported a successful signed installation. The maintainer confirmed the final signed payload comparison. Download the latest published release below.
+
 ## Installation (signed Firefox XPI)
-1. Open [release v1.6.0](https://github.com/livedten/ai-search-new-tab/releases/tag/v1.6.0) and download [the signed XPI](https://github.com/livedten/ai-search-new-tab/releases/download/v1.6.0/ai-search-new-tab-v1.6.0-signed.xpi).
-2. Optionally compare its SHA-256 with [SHA256SUMS.txt](https://github.com/livedten/ai-search-new-tab/releases/download/v1.6.0/SHA256SUMS.txt).
+1. Open the [latest GitHub release](https://github.com/livedten/ai-search-new-tab/releases/latest) and download the file ending in `-signed.xpi`.
+2. Compare its SHA-256 with the `SHA256SUMS.txt` asset of that release.
 3. In Firefox, open `about:addons`, select the gear menu, then Install Add-on From File, and select the signed XPI.
 
 The unsigned XPI and ZIP are retained as development artifacts, not signed installation packages. Self-distribution via GitHub is used; this does not imply a public AMO listing.
