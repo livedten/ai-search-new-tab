@@ -5,6 +5,9 @@ RU:
 Панель «Промпты»: 100 шаблонов RU/EN, категории, поиск, избранное,
 конструктор, гид, собственные шаблоны, импорт и экспорт JSON.
 Панель сворачивается и отключается в общих настройках.
+«Наборы»: предпросмотр и выбор текстовых JSON/CSV/MD/TXT из файла
+или GitHub. Доступ к raw.githubusercontent.com запрашивается отдельно
+по кнопке загрузки и может быть отозван.
 Запрос открывается по URL, если сервис поддерживает такой способ;
 иначе текст копируется в буфер, а сервис открывается для ручной вставки.
 Доступность сервисов и реальная передача запросов требуют проверки.
@@ -14,6 +17,9 @@ EN:
 The Prompts panel contains 100 RU/EN templates, categories, search,
 favorites, a builder, a guide, custom templates and JSON import/export.
 Collapse the panel or disable it in general settings.
+Packs: preview and select text JSON/CSV/MD/TXT from files or GitHub.
+Access to raw.githubusercontent.com is optional, requested on click,
+and can be revoked.
 Query URL routing is used when supported; otherwise copy the prompt
 and open the service for manual paste. Service availability and actual
 query handling require verification.

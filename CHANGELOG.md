@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.8.0 — Unreleased / development candidate
+- Add lazy Prompt Pack Manager: preview text files (JSON/CSV/MD/TXT), filter and select entries, install/update/remove independent local collections with source metadata and an optional GitHub-only host grant.
+- Store packs in settings and full backup, preserve personal prompts and favorites during pack updates. Two original additional GitHub packs are distributed separately, outside the XPI.
 - Add an optional lazy-loaded prompt panel with an original 100-template RU/EN library, search, categories, favorites, a prompt builder and an introductory guide.
 - Add custom templates, collection import/export, quick actions and explicit dispatch to up to five selected services. Use clipboard fallback for services without supported query URLs or oversized URLs.
 - Include prompt preferences and template collections in the existing settings/full-backup format. Keep typed prompt queries transient; do not persist query history.

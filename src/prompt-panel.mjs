@@ -5,10 +5,11 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
  const $=id=>panel.querySelector('#'+id);
  const tr=(ru,en)=>english()?en:ru;
  const lang=()=>english()?'en':'ru';
+ let packPanel=null,packLoading=null;
  let opened=false, mode='library', selected='', editing='', signature='', category='', favoritesOnly=false;
  panel.innerHTML=`
  <div class="pp-head"><h2 id="pp-title">Промпты</h2><button id="pp-close" type="button" aria-label="Закрыть">×</button></div>
- <div class="pp-tabs" role="group" aria-label="Режим"><button type="button" data-mode="library"></button><button type="button" data-mode="builder"></button><button type="button" data-mode="guide"></button></div>
+ <div class="pp-tabs" role="group" aria-label="Режим"><button type="button" data-mode="library"></button><button type="button" data-mode="builder"></button><button type="button" data-mode="guide"></button><button type="button" data-mode="packs"></button></div>
  <div id="pp-library">
   <label><span id="pp-search-label"></span><input id="pp-search" type="search" autocomplete="off"></label>
   <div class="pp-row"><label><span id="pp-category-label"></span><select id="pp-category"></select></label><label class="pp-check"><input id="pp-favorites" type="checkbox"><span id="pp-fav-label"></span></label></div>
@@ -30,6 +31,7 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
   <label><span id="pp-language-label"></span><select id="pp-language"></select></label>
  </div>
  <div id="pp-guide" hidden><h3 id="pp-guide-title"></h3><ol id="pp-guide-steps"></ol><p id="pp-guide-tip"></p></div>
+ <div id="pp-packs" hidden></div>
  <div id="pp-work">
   <label><span id="pp-query-label"></span><textarea id="pp-query" rows="3" maxlength="16000"></textarea></label>
   <button id="pp-use" type="button"></button>
@@ -64,7 +66,7 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
  sources:['Если доступен поиск, приведи проверенные первоисточники; не выдумывай ссылки.','If search is available, provide verified primary sources; do not invent links.','Источники','Sources']
  };
  const quickSet=new Set();
- const all=()=>[...library,...getState().custom.map(p=>({id:p.id,category:'custom:'+p.category,title:{ru:p.title,en:p.title},body:{ru:p.body,en:p.body}}))];
+ const all=()=>[...library,...getState().custom.map(p=>({id:p.id,category:'custom:'+p.category,title:{ru:p.title,en:p.title},body:{ru:p.body,en:p.body}})),...(getState().packs||[]).flatMap(pack=>pack.items.map(p=>({id:pack.id+'/'+p.id,category:pack.id,title:{ru:p.title,en:p.title},body:{ru:p.body,en:p.body}})))];
  const current=()=>all().find(p=>p.id===selected);
  function status(text){$('pp-status').textContent=text;}
  function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o);return o;}
@@ -77,6 +79,7 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
   const el=$('pp-category');el.replaceChildren();option(el,'',tr('Все категории','All categories'));
   for(const [id,ru,en] of categories)option(el,id,tr(ru,en));
   for(const c of new Set(getState().custom.map(p=>p.category)))option(el,'custom:'+c,c);
+  for(const pack of getState().packs||[])option(el,pack.id,pack.name);
   if([...el.options].some(o=>o.value===category))el.value=category;else category='';
  }
  function updateList(){
@@ -99,19 +102,24 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
  function updatePreview(){
   const query=$('pp-query').value;
   let text='';
-  if(mode==='library'&&current())text=fillTemplate(current().body[lang()],query,lang());
+  if(mode==='library'&&current()){try{text=fillTemplate(current().body[lang()],query,lang());}catch{status(tr('Слишком длинный сформированный промпт. Сократите запрос.','Generated prompt is too long. Shorten the query.'));}}
   else if(mode==='builder'){
    text=[tr('Роль: ','Role: ')+labelOf('role'),tr('Действие: ','Action: ')+labelOf('action'),tr('Формат: ','Format: ')+labelOf('format'),tr('Детализация: ','Detail: ')+labelOf('detail'),tr('Язык ответа: ','Response language: ')+labelOf('language'),tr('Не выдумывай факты; обозначь недостающие данные.','Do not invent facts; identify missing inputs.'),'',tr('Задача: ','Task: ')+query].join('\n');
   }
   if(text)for(const id of quickSet)text+='\n'+tr(quick[id][0],quick[id][1]);
+  if(text.length>30000){status(tr('Слишком длинный сформированный промпт.','Generated prompt is too long.'));text='';}
   $('pp-preview').value=text;
   $('pp-copy').disabled=!text;$('pp-send').disabled=!text||!$('pp-target').selectedOptions.length;
  }
  function switchMode(next){
   mode=next;
   for(const button of panel.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
-  for(const id of ['library','builder','guide'])$('pp-'+id).hidden=mode!==id;
-  $('pp-work').hidden=mode==='guide';
+  for(const id of ['library','builder','guide','packs'])$('pp-'+id).hidden=mode!==id;
+  $('pp-work').hidden=mode==='guide'||mode==='packs';
+  if(mode==='packs'){
+   if(!packPanel&&!packLoading)packLoading=import('./prompt-pack-panel.mjs').then(({createPackPanel})=>{packPanel=createPackPanel({root:$('pp-packs'),getState,normalize,persist,english,notify:status});}).catch(()=>status(tr('Не удалось открыть наборы.','Could not open packs.'))).finally(()=>{packLoading=null;});
+   else packPanel?.refresh();
+  }
   updatePreview();
  }
  function refresh(force=false){
@@ -122,7 +130,7 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
   for(const [id,[ru,en]] of Object.entries(strings))$(id).textContent=tr(ru,en);
   panel.setAttribute('aria-label',tr('Промпты','Prompts'));panel.querySelector('.pp-tabs').setAttribute('aria-label',tr('Режим','Mode'));
   $('pp-close').setAttribute('aria-label',tr('Закрыть','Close'));
-  const modes={library:['Библиотека','Library'],builder:['Конструктор','Builder'],guide:['Гид','Guide']};
+  const modes={library:['Библиотека','Library'],builder:['Конструктор','Builder'],guide:['Гид','Guide'],packs:['Наборы','Packs']};
   for(const button of panel.querySelectorAll('[data-mode]'))button.textContent=tr(...modes[button.dataset.mode]);
   for(const button of panel.querySelectorAll('[data-quick]')){const k=button.dataset.quick;button.textContent=k==='clear'?tr('Сброс','Clear'):tr(quick[k][2],quick[k][3]);if(k!=='clear')button.setAttribute('aria-pressed',String(quickSet.has(k)));}
   $('pp-guide-steps').replaceChildren();
@@ -132,7 +140,7 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
    ['Выберите формат ответа и уровень детализации.','Choose the answer format and level of detail.'],
    ['Проверьте факты, расчёты и источники; уточните запрос при необходимости.','Verify facts, calculations and sources; refine the prompt if needed.']
   ]){const li=document.createElement('li');li.textContent=tr(ru,en);$('pp-guide-steps').append(li);}
-  fillChoices();updateCategories();rebuildTargets();updateList();switchMode(mode);
+  fillChoices();updateCategories();rebuildTargets();updateList();switchMode(mode);packPanel?.refresh();
  }
  function persist(next){
   try{save(next);refresh(true);return true;}catch{status(tr('Не удалось сохранить библиотеку.','Could not save library.'));return false;}
@@ -165,12 +173,12 @@ export function createPromptPanel({panel,toggle,getState,normalize,save,getServi
   selected=id;category='';favoritesOnly=false;$('pp-search').value='';$('pp-favorites').checked=false;
   if(persist(next))closeEditor();
  };
- $('pp-delete').onclick=()=>{if(!selected.startsWith('u-')||!confirm(tr('Удалить собственный шаблон?','Delete custom template?')))return;const s=getState();if(persist({custom:s.custom.filter(p=>p.id!==selected),favorites:s.favorites.filter(id=>id!==selected)}))closeEditor();};
+ $('pp-delete').onclick=()=>{if(!selected.startsWith('u-')||!confirm(tr('Удалить собственный шаблон?','Delete custom template?')))return;const s=getState();if(persist({...s,custom:s.custom.filter(p=>p.id!==selected),favorites:s.favorites.filter(id=>id!==selected)}))closeEditor();};
  $('pp-export').onclick=()=>{const u=URL.createObjectURL(new Blob([encodeCollection(getState())],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='ai-search-prompts.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  $('pp-import').onclick=()=>$('pp-file').click();
  $('pp-file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{if(f.size>collectionLimit)throw Error('size');const state=decodeCollection(await f.text(),normalize);if(confirm(tr('Заменить собственные шаблоны и избранное?','Replace custom templates and favorites?')))if(persist(state))closeEditor();}
+  try{if(f.size>collectionLimit)throw Error('size');const state=decodeCollection(await f.text(),normalize);if(confirm(tr('Заменить собственные шаблоны, наборы и избранное?','Replace custom templates, packs and favorites?')))if(persist(state))closeEditor();}
   catch{status(tr('Некорректная библиотека промптов.','Invalid prompt collection.'));}
  };
  $('pp-query').oninput=updatePreview;

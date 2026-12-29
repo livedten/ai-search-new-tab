@@ -66,3 +66,8 @@ body[data-theme=light] #promptPanel button{background:#e8e4f2;border-color:#c3bd
 body[data-theme=light] #promptPanel button[aria-pressed=true]{background:#d7c8f2}
 body[data-theme=light] #promptPanel #pp-send{background:#7664b6;color:#fff}
 body[data-theme=light] #promptPanel #pp-status{color:#49396a}
+#promptPanel #pk-review{border:1px solid #77718d;border-radius:12px;padding:10px;margin:12px 0}
+#promptPanel #pk-info,#promptPanel #pk-license-note{font-size:12px;line-height:1.55}
+#promptPanel #pk-meta,#promptPanel .pp-pack-card small{display:block;font-size:11px;overflow-wrap:anywhere;white-space:normal;margin:6px 0}
+#promptPanel .pp-pack-card{border:1px solid #ffffff24;border-radius:10px;padding:9px;margin:8px 0}
+body[data-theme=light] #promptPanel .pp-pack-card{border-color:#c3bdd5}
