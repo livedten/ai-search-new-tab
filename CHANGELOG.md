@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.8.0 — Unreleased / development candidate
+- Redesign settings as a responsive two-pane workspace with bilingual search, grouped controls, range readouts, a sample preview, an optional Focus preset and save feedback. Share light/dark/system surfaces with the prompt panel. Defer service and wallpaper rendering until needed.
 - Add lazy Prompt Pack Manager: preview text files (JSON/CSV/MD/TXT), filter and select entries, install/update/remove independent local collections with source metadata and an optional GitHub-only host grant.
 - Store packs in settings and full backup, preserve personal prompts and favorites during pack updates. Two original additional GitHub packs are distributed separately, outside the XPI.
 - Add an optional lazy-loaded prompt panel with an original 100-template RU/EN library, search, categories, favorites, a prompt builder and an introductory guide.

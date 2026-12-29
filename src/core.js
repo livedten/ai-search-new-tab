@@ -94,3 +94,22 @@ function normalizePromptState(input){
  if(input&&Array.isArray(input.favorites))for(const id of input.favorites.slice(0,400))if(typeof id==='string'&&ids.has(id)&&!favorites.includes(id))favorites.push(id);
  return {custom,favorites,packs};
 }
+
+// Local settings search: all words must match; exact/prefix matches rank first.
+function searchSettingEntries(entries,query){
+ const fold=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/ё/g,'е').trim();
+ const q=fold(query);if(!q)return [];
+ const words=q.split(/\s+/);
+ return entries.map((entry,index)=>{
+  const title=fold(entry.title),other=fold(entry.terms);
+  const hay=title+' '+other;
+  if(!words.every(w=>hay.includes(w)))return null;
+  const score=title===q?0:title.startsWith(q)?1:title.includes(q)?2:3;
+  return {entry,index,score};
+ }).filter(Boolean).sort((a,b)=>a.score-b.score||a.index-b.index).slice(0,30).map(x=>x.entry);
+}
+function formatSettingValue(id,value,english){
+ const units={opacity:'%',topOffset:'%',backgroundX:'%',backgroundY:'%',backgroundBrightness:'%',backgroundDim:'%',glowIntensity:'%',gradientAngle:'°',glowSpeed:english?' s':' с',wallpaperMinutes:english?' min':' мин'};
+ const unit=Object.hasOwn(units,id)?units[id]:english?' px':' пкс';
+ return String(value)+unit;
+}

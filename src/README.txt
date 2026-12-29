@@ -13,7 +13,12 @@ RU:
 Доступность сервисов и реальная передача запросов требуют проверки.
 Неподписанный XPI предназначен для временной установки и тестирования.
 
+Настройки: поиск по параметрам, группы, значения ползунков,
+предпросмотр полей и необязательный стиль Focus.
+
 EN:
+Settings: searchable sections, grouped controls, range values,
+field preview and optional Focus style.
 The Prompts panel contains 100 RU/EN templates, categories, search,
 favorites, a builder, a guide, custom templates and JSON import/export.
 Collapse the panel or disable it in general settings.
