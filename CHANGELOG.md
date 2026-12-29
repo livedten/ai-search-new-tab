@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.8.0 — AMO approved / release preparation
+## 1.8.0 — Focus Design (accepted and Mozilla-signed)
 - Redesign settings as a responsive two-pane workspace with bilingual search, grouped controls, range readouts, a sample preview, an optional Focus preset and save feedback. Share light/dark/system surfaces with the prompt panel. Defer service and wallpaper rendering until needed.
 - Add lazy Prompt Pack Manager: preview text files (JSON/CSV/MD/TXT), filter and select entries, install/update/remove independent local collections with source metadata and an optional GitHub-only host grant.
 - Store packs in settings and full backup, preserve personal prompts and favorites during pack updates. Two original additional GitHub packs are distributed separately, outside the XPI.
@@ -13,7 +13,7 @@
 
 - Maintainer reported no Mozilla trademark-response received and directed preparation for signing and release as with v1.6.0; rights remain unconfirmed. No stable GitHub publication at that point.
 
-- AMO version 1.8.0 approved 2026-12-29 (0 errors, 0 warnings). Maintainer confirmed installation and operation of signed XPI, 126269 bytes, SHA-256 `32aeabe433c265efe9cc3521ff0a5c5a3ff3811639281f2272c1d26a7a6efd44`. Signed payload comparison and GitHub publication pending.
+- AMO version 1.8.0 approved 2026-12-29 (0 errors, 0 warnings). Maintainer confirmed installation and operation of signed XPI, 126269 bytes, SHA-256 `32aeabe433c265efe9cc3521ff0a5c5a3ff3811639281f2272c1d26a7a6efd44`. Maintainer subsequently confirmed the 56 other files match byte-for-byte and the decoded manifest is equivalent; GitHub publication pending at this documentation commit.
 
 ## 1.7.0 — Unreleased
 - Separate settings and backup validation from the interface; add automated regression tests.
