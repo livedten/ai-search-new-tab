@@ -17,3 +17,6 @@ The request covers the Firefox browser logo, updated 2026 wordmark, Firefox Kit 
 
 ## Follow-up
 Retain the original privately. Archive a redacted copy of any response and its applicable conditions when available. Mozilla signing of the extension is separate from permission to use trademarked artwork.
+
+## Status update — 2026-12-30
+On 2026-12-30 the maintainer reported that no response had been received from Mozilla to the Firefox logo permission request. The maintainer explicitly directed preparation of v1.8.0 for signing and release using the same workflow as v1.6.0. The project's asset-clearance gate remains unsatisfied; proceeding is a maintainer decision, not a rights clearance or legal conclusion. No permission approval, signing or publication is asserted.

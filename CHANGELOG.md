@@ -11,6 +11,8 @@
 
 - Maintainer reported all 22 Firefox acceptance checks passed on 2026-12-30. RC3: 38 automated tests; verified unsigned archives 111,773 bytes. Optional GitHub host grant; signing and asset clearance remain pending. See [release preparation and acceptance record](docs/v1.8.0-release-preparation.md).
 
+- Maintainer reported no Mozilla trademark-response received and directed preparation for signing and release as with v1.6.0; rights remain unconfirmed. No stable publication or signature yet.
+
 ## 1.7.0 — Unreleased
 - Separate settings and backup validation from the interface; add automated regression tests.
 - Preserve custom service order, visibility, selection, animation colors and opening modes when malformed imported services are discarded.
