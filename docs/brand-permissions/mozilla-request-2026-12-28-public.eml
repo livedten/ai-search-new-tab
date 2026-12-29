@@ -1,0 +1,42 @@
+From: Redacted maintainer <redacted@invalid.example>
+To: trademark-permissions@mozilla.com
+Subject: Permission request to use Firefox brand assets in AI Search New Tab
+Date: Mon, 28 Dec 2026 21:35:14 +0000
+X-Public-Copy: Redacted plain-text reference; nonessential original headers
+ and HTML alternative omitted.
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Mozilla Brand and Trademark Team,
+I am developing an independent, open-source Firefox extension called AI Searc=
+h New Tab.
+Project repository:
+https://github.com/livedten/ai-search-new-tab
+The extension replaces the default new tab page with a customizable interface=
+ that provides convenient access to search engines and AI services.
+I would like to request permission to use the following Firefox brand assets:
+
+  *
+The official Firefox browser logo.
+  *
+The updated 2026 Firefox wordmark.
+  *
+The Firefox Kit mascot and approved illustrations.
+  *
+Official color and monochrome variants of these assets.
+
+The assets would be used exclusively for optional visual customization of the=
+ new tab page and distributed locally within the extension, its public GitHub=
+ repository, and potentially through Mozilla Add-ons.
+The extension is independent of Mozilla. It will not imply Mozilla's endorsem=
+ent, sponsorship, or affiliation. Appropriate trademark notices and attributi=
+on will be included.
+The Firefox branding will not be used as the extension's own application icon.
+Could you please confirm whether this use is permitted and specify any applic=
+able licensing, attribution, or visual identity requirements?
+Thank you for your time and assistance.
+Best regards,
+[maintainer name redacted]
+GitHub: https://github.com/livedten
+

@@ -1,43 +1,22 @@
-# Mozilla Firefox logo permission request record
+# Mozilla Firefox brand permission request record
 
-## Destination
+## Destination and recorded date
 - Recipient: trademark-permissions@mozilla.com
-- Official contact confirmed at: https://www.mozilla.org/en-US/contact/
+- Official contact: https://www.mozilla.org/en-US/contact/
 - Applicable policy: https://www.mozilla.org/en-US/foundation/trademarks/policy/
 - Project: AI Search New Tab — https://github.com/livedten/ai-search-new-tab
+- Subject: Permission request to use Firefox brand assets in AI Search New Tab
+- Date in maintainer-provided email export: 2026-12-28 21:35:14 UTC.
 
 ## Status
-**Sent — reported by the maintainer; written response / approval not confirmed.**
+**Request reported sent by the maintainer; redacted email export supplied; written response / permission not confirmed.**
 
-The maintainer previously confirmed in conversation that the request had been sent. The exact sent email, sent timestamp, sender address, message ID, attachments and any Mozilla response were not provided for archival. This file therefore records the reported action, not independent proof of delivery and not permission.
+The maintainer provided a redacted email export. The [public email copy](mozilla-request-2026-12-28-public.eml) preserves the recipient, subject, date and plain-text request except the sender identity. The private sender address and name, Message-ID, technical mail headers and HTML alternative have been omitted or replaced for privacy. This is a sanitized reference derived from the supplied export, not a byte-for-byte original or independent proof of delivery.
 
-## Request content (reconstructed reference copy; not verified as byte-for-byte sent)
-
-Subject: Permission request to use the Firefox logo in an independent Firefox add-on
-
-Hello Mozilla Trademark Team,
-
-I maintain AI Search New Tab, an independent open-source browser extension that provides a customizable new-tab page with search providers and AI services. The project is hosted at https://github.com/livedten/ai-search-new-tab.
-
-I would like to request written guidance and, if required, permission to use the Firefox logo as a visual browser-identification element within the extension's new-tab interface and related project screenshots/documentation.
-
-The extension is independently developed and is not published, sponsored, endorsed by, or affiliated with Mozilla. Its name and branding are intended to identify compatibility with Firefox, not to suggest Mozilla ownership.
-
-Please let me know whether this use is permitted under the current Mozilla Trademark Guidelines and Firefox Add-on Guidelines, whether the proposed logo treatment must be changed, and whether any attribution or other conditions apply.
-
-If permission is required, please advise what additional information or materials you need to review the request.
-
-Thank you.
-
-Regards,
-Maintainer, AI Search New Tab
-GitHub: https://github.com/livedten/ai-search-new-tab
-
-## Evidence to attach when available
-- Original sent message exported as .eml or PDF, including To, From, Date and Message-ID.
-- Any attachments included in the original request.
-- Mozilla's reply and any written permission or conditions.
-- Date received and a summary of the decision.
+The request covers the Firefox browser logo, updated 2026 wordmark, Firefox Kit mascot and approved illustrations, and official color/monochrome variants, for optional new-tab customization and related distribution. No written reply or permission conditions have been supplied. Do not mark the request approved.
 
 ## Follow-up
-No response date is asserted. Check the original Sent folder and archive the original message before treating this record as complete. Until written permission or a clear policy-based permitted-use assessment is documented, keep the Firefox logo clearance open.
+Retain the original privately. Archive a redacted copy of any response and its applicable conditions when available. Mozilla signing of the extension is separate from permission to use trademarked artwork.
+
+## Status update — 2026-12-30
+On 2026-12-30 the maintainer reported that no response had been received from Mozilla to the Firefox logo permission request. The maintainer explicitly directed preparation of v1.8.0 for signing and release using the same workflow as v1.6.0. The project's asset-clearance gate remains unsatisfied; proceeding is a maintainer decision, not a rights clearance or legal conclusion. No permission approval, signing or publication is asserted.

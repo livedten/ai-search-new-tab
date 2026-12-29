@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Google & AI Search",
-  "version": "1.6.0",
+  "version": "1.8.0",
   "description": "20 поисковых систем и ИИ, персонализация новой вкладки",
   "chrome_url_overrides": {
     "newtab": "index.html"
@@ -22,5 +22,8 @@
   "icons": {
     "48": "icon48.png",
     "96": "icon96.png"
-  }
+  },
+  "optional_host_permissions": [
+    "https://raw.githubusercontent.com/*"
+  ]
 }
