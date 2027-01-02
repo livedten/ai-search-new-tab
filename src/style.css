@@ -193,3 +193,24 @@ body[data-theme=light] #workspaceBar button,body[data-theme=light] #workspaceBar
 #settings #diagnosticsReport{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border:1px solid var(--ui-line);border-radius:8px;padding:10px;background:var(--ui-input);font-size:12px}
 #settings #copyDiagnostics{margin:4px 8px 8px 0}
 .wallpaper-pick img:not([src]){background:var(--ui-side)}
+
+/* Focus command palette: no content or listeners until explicitly opened. */
+#commandPalette{width:min(560px,calc(100% - 24px));max-height:80dvh;padding:16px;overflow:auto;background:#202127;color:#f2f2f5;border:1px solid #454752;border-radius:16px;box-shadow:0 12px 48px #0005}
+#commandPalette::backdrop{background:#0007;backdrop-filter:none}
+.cp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cp-head h2{font-size:17px;margin:0;font-weight:650}.cp-head button{font-size:13px}
+#cp-search{width:100%;padding:11px 12px;border:1px solid #646778;border-radius:9px;font:inherit;color:inherit;background:#17181e;outline-offset:3px}
+#cp-results{max-height:min(350px,48dvh);overflow:auto;margin-top:8px;display:grid;gap:3px;scrollbar-width:thin}
+.cp-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 10px;border:1px solid transparent;border-radius:8px;cursor:pointer}
+.cp-option span{overflow-wrap:anywhere;min-width:0}.cp-option small{font-size:12px;flex-shrink:0;color:#b8bac5}
+.cp-option[aria-selected=true]{background:#343e5c;border-color:#7890d9}.cp-option:hover{border-color:#7890d9}
+#cp-status,#serviceFilterStatus{font-size:12px;margin:8px 0 0;color:#b8bac5}
+#settings #serviceFilter{width:100%;margin:4px 0}#settings #serviceFilterStatus{color:var(--ui-muted)}
+#settings .service-filter-label{font-size:13px;color:var(--ui-muted)}
+body[data-theme=light] #commandPalette{background:#f8f9fc;color:#222630;border-color:#cbd0dc}
+body[data-theme=light] #cp-search{background:white;border-color:#aab5c8}
+body[data-theme=light] #commandPalette button{background:#e5e9f2}
+body[data-theme=light] .cp-option[aria-selected=true]{background:#dce5fc;border-color:#5273c4}
+body[data-theme=light] .cp-option small,body[data-theme=light] #cp-status{color:#555e70}
+@media(prefers-color-scheme:light){body[data-theme=auto] #commandPalette{background:#f8f9fc;color:#222630;border-color:#cbd0dc}body[data-theme=auto] #cp-search{background:white;border-color:#aab5c8}body[data-theme=auto] #commandPalette button{background:#e5e9f2}body[data-theme=auto] .cp-option[aria-selected=true]{background:#dce5fc;border-color:#5273c4}body[data-theme=auto] .cp-option small,body[data-theme=auto] #cp-status{color:#555e70}}
+#settings #ws-profile-file[hidden]{display:none!important}

@@ -1,6 +1,9 @@
 # Changelog
 
 ## 1.9.0 — Development candidate / performance
+- RC3: lazy bilingual command palette with search, keyboard navigation, service focus, profile activation, quick links and settings shortcuts. Ctrl+K / Alt+K or an explicit Commands button. Typing pauses while the palette is open; no network or new permissions.
+- RC3: versioned individual profile JSON import/export; bounded additive import with fresh identity and confirmation. Profile files may contain custom-service URLs. Existing profiles, links, prompts and wallpapers are not overwritten.
+- RC3: searchable service list, preserve identity/order while filtering, disable ambiguous reordering in filtered view, reject external drag payloads. Add optional Chromium browser smoke workflow and five automated regression tests.
 - RC2: optional local workspace with up to 8 appearance/service profiles and 20 quick links, lazy bilingual manager, keyboard shortcuts Alt+W and Alt+P. Profiles preserve personal prompts, custom services and wallpapers.
 - RC2: viewport-driven 320 px gallery thumbnails and a serialized decoder; release thumbnail URLs on close and avoid redundant gallery reconstruction. Read full-backup wallpapers sequentially while leaving original images intact.
 - RC2: explicit local performance snapshot and manual link to GitHub releases in About. No automatic update feed, new permissions or telemetry. 60 automated tests; Firefox runtime benchmarking pending.

@@ -218,3 +218,23 @@ function applyWorkspaceProfile(prefs,profile){
 async function serializeWallpapers(files,encode){
  const result=[];for(const f of files)result.push({name:f.name,lastModified:f.lastModified,data:await encode(f)});return result;
 }
+
+// A portable profile deliberately excludes links, images, prompts and full settings.
+const portableProfileLimit=2*1024*1024;
+function exportPortableProfile(profile){
+ const p=normalizeWorkspaceState({profiles:[profile]}).profiles[0];
+ if(!p||p.services.length!==profile.services.length)throw Error('invalid profile');
+ return JSON.stringify({format:'ai-search-profile',version:1,profile:p},null,2);
+}
+function importPortableProfile(text,state,newId){
+ if(typeof text!=='string'||text.length>portableProfileLimit||!workspaceId(newId)||state.profiles.length>=workspaceLimits.profiles||state.profiles.some(p=>p.id===newId))throw Error('profile limit');
+ const doc=JSON.parse(text),p=doc?.profile;
+ if(doc?.format!=='ai-search-profile'||doc.version!==1||!p||!Array.isArray(p.services)||p.services.length>workspaceLimits.services)throw Error('profile format');
+ const normalized=normalizeWorkspaceState({profiles:[...state.profiles,{...p,id:newId}]}).profiles;
+ if(normalized.length!==state.profiles.length+1||normalized.at(-1).services.length!==p.services.length)throw Error('invalid profile');
+ return normalized.at(-1);
+}
+function filterServiceOrder(order,names,query){
+ const words=String(query??'').normalize('NFKC').toLowerCase().replace(/ё/g,'е').trim().split(/\s+/).filter(Boolean);
+ return order.filter(i=>words.every(w=>String(names[i]??'').normalize('NFKC').toLowerCase().replace(/ё/g,'е').includes(w)));
+}

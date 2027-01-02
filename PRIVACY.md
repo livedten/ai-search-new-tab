@@ -7,3 +7,5 @@ Prompt templates, custom templates, favorites and installed packs are stored loc
 
 ## v1.9.0 candidate
 Optional workspace profiles and quick links are stored locally and included in settings/full-backup exports. Links are opened only on explicit action; no remote favicon fetching or automatic link probing. Link URLs and labels can contain private information. Diagnostics are generated locally on request, may be copied explicitly, and contain timing markers and feature-state counts, not query text, link URLs or wallpaper data. The manual release link opens GitHub only on click; no background update requests are added.
+
+RC3 command search is local and transient; command text and use history are not saved. Individual profile exports can include custom service names/URLs in identity references; they exclude links, prompt collections, wallpaper and logo data. Imports are additive after confirmation.

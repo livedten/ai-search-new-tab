@@ -37,7 +37,7 @@ test('default startup avoids wallpaper collection; selected and rotating wallpap
 test('page wiring defers icons, database, compact picker and hidden settings controls',()=>{
  const html=read('index.html'),app=read('app.js');
  assert.ok(!app.includes('setInterval('));
- assert.ok(app.includes('document.hidden||dialog.open||!prefs.motion||!prefs.typing||reduceMotion.matches'));
+ assert.ok(app.includes('document.hidden||dialog.open||paletteRoot.open||!prefs.motion||!prefs.typing||reduceMotion.matches'));
  assert.ok(app.includes('if(img&&!f.hidden)'));
  assert.ok(app.includes("if(img.getAttribute('src')!==src)img.src=src"));
  assert.ok(app.includes("picker.hidden?'':JSON.stringify"));

@@ -1,5 +1,5 @@
 // Loaded only when the user explicitly opens the workspace manager.
-export function createWorkspaceManager({root,getState,save,capture,apply,english,limits,safeLink,validName}){
+export function createWorkspaceManager({root,getState,save,capture,apply,english,limits,safeLink,validName,exportProfile,importProfile,profileLimit}){
  const tr=(ru,en)=>english()?en:ru,$=id=>root.querySelector('#'+id);
  let selectedProfile='',selectedLink='',signature='';
  root.innerHTML=`
@@ -8,7 +8,7 @@ export function createWorkspaceManager({root,getState,save,capture,apply,english
  <label for="ws-profiles" id="ws-profile-label"></label><select id="ws-profiles"></select>
  <label for="ws-profile-name" id="ws-profile-name-label"></label><input id="ws-profile-name" maxlength="60" autocomplete="off">
  <div class="ws-actions"><button type="button" id="ws-profile-save"></button><button type="button" id="ws-profile-apply"></button><button type="button" id="ws-profile-rename"></button><button type="button" id="ws-profile-update"></button><button type="button" id="ws-profile-remove"></button></div>
- <p id="ws-profile-help" class="ws-help"></p></div>
+ <div class="ws-actions"><button type="button" id="ws-profile-export"></button><button type="button" id="ws-profile-import"></button><input id="ws-profile-file" type="file" accept=".json,application/json" hidden></div><p id="ws-profile-help" class="ws-help"></p></div>
  <div class="ws-section"><h4 id="ws-links-title"></h4>
  <label for="ws-links" id="ws-link-label"></label><select id="ws-links"></select>
  <label for="ws-link-name" id="ws-link-name-label"></label><input id="ws-link-name" maxlength="60" autocomplete="off">
@@ -20,6 +20,7 @@ export function createWorkspaceManager({root,getState,save,capture,apply,english
  'ws-enabled-label':['Показывать рабочее пространство на новой вкладке','Show workspace on new tab'],
  'ws-profiles-title':['Профили','Profiles'],'ws-profile-label':['Сохранённые профили','Saved profiles'],'ws-profile-name-label':['Название профиля','Profile name'],
  'ws-profile-save':['Сохранить текущий','Save current'],'ws-profile-apply':['Применить','Apply'],'ws-profile-rename':['Переименовать','Rename'],'ws-profile-update':['Обновить','Update'],'ws-profile-remove':['Удалить','Delete'],
+ 'ws-profile-export':['Экспорт профиля','Export profile'],'ws-profile-import':['Импорт профиля','Import profile'],
  'ws-profile-help':['Профили сохраняют оформление и видимость сервисов. Обои, промпты и сами пользовательские сервисы не заменяются.','Profiles save appearance and service visibility. Wallpapers, prompts and custom services themselves are not replaced.'],
  'ws-links-title':['Быстрые ссылки','Quick links'],'ws-link-label':['Сохранённые ссылки','Saved links'],'ws-link-name-label':['Название ссылки','Link name'],'ws-link-url-label':['Адрес (HTTP/HTTPS)','Address (HTTP/HTTPS)'],
  'ws-link-add':['Добавить','Add'],'ws-link-edit':['Сохранить изменения','Save changes'],'ws-link-up':['Вверх','Move up'],'ws-link-down':['Вниз','Move down'],'ws-link-remove':['Удалить','Delete'],
@@ -39,10 +40,10 @@ export function createWorkspaceManager({root,getState,save,capture,apply,english
   $('ws-enabled').checked=state.enabled;
   fill($('ws-profiles'),state.profiles,selectedProfile);fill($('ws-links'),state.links,selectedLink);
   selectedProfile=$('ws-profiles').value;selectedLink=$('ws-links').value;
-  for(const id of ['ws-profile-apply','ws-profile-rename','ws-profile-update','ws-profile-remove'])$(id).disabled=!selectedProfile;
+  for(const id of ['ws-profile-apply','ws-profile-rename','ws-profile-update','ws-profile-remove','ws-profile-export'])$(id).disabled=!selectedProfile;
   for(const id of ['ws-link-edit','ws-link-remove'])$(id).disabled=!selectedLink;
   const pos=state.links.findIndex(l=>l.id===selectedLink);$('ws-link-up').disabled=pos<=0;$('ws-link-down').disabled=pos<0||pos===state.links.length-1;
-  $('ws-profile-save').disabled=state.profiles.length>=limits.profiles;$('ws-link-add').disabled=state.links.length>=limits.links;
+  $('ws-profile-save').disabled=state.profiles.length>=limits.profiles;$('ws-profile-import').disabled=state.profiles.length>=limits.profiles;$('ws-link-add').disabled=state.links.length>=limits.links;
  }
  $('ws-enabled').onchange=()=>{const next=stateCopy();next.enabled=$('ws-enabled').checked;if(!update(next))$('ws-enabled').checked=getState().enabled;};
  $('ws-profiles').onchange=()=>{selectedProfile=$('ws-profiles').value;$('ws-profile-name').value=getState().profiles.find(p=>p.id===selectedProfile)?.name||'';refresh(true);};
@@ -52,6 +53,20 @@ export function createWorkspaceManager({root,getState,save,capture,apply,english
  $('ws-profile-rename').onclick=()=>{const next=stateCopy(),p=next.profiles.find(p=>p.id===selectedProfile),name=validName($('ws-profile-name').value);if(!p||!name){status('Введите название.','Enter a name.');return;}p.name=name;update(next);};
  $('ws-profile-update').onclick=()=>{const next=stateCopy(),i=next.profiles.findIndex(p=>p.id===selectedProfile);if(i<0||!confirm(tr('Заменить сохранённое оформление текущим?','Replace saved appearance with the current one?')))return;const p=capture(selectedProfile,next.profiles[i].name);if(p){next.profiles[i]=p;update(next);}};
  $('ws-profile-remove').onclick=()=>{if(!selectedProfile||!confirm(tr('Удалить профиль?','Delete profile?')))return;const next=stateCopy();next.profiles=next.profiles.filter(p=>p.id!==selectedProfile);selectedProfile='';if(update(next))$('ws-profile-name').value='';};
+ $('ws-profile-export').onclick=()=>{
+  const p=getState().profiles.find(p=>p.id===selectedProfile);if(!p)return;
+  try{const data=exportProfile(p),url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ai-search-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Профиль экспортирован. Файл может содержать URL собственных сервисов.','Profile exported. The file may contain custom service URLs.');}catch{status('Не удалось экспортировать профиль.','Could not export profile.');}
+ };
+ $('ws-profile-import').onclick=()=>$('ws-profile-file').click();
+ $('ws-profile-file').onchange=async()=>{
+  const input=$('ws-profile-file'),file=input.files[0];input.value='';if(!file)return;
+  try{
+   if(file.size>profileLimit)throw Error('size');const text=await file.text();
+   if(root.hidden)return;const next=stateCopy(),p=importProfile(text,next,crypto.randomUUID());
+   if(!confirm(tr('Добавить профиль «'+p.name+'»? Текущие профили не заменяются.','Add profile "'+p.name+'"? Existing profiles will not be replaced.')))return;
+   next.profiles.push(p);next.enabled=true;selectedProfile=p.id;if(update(next))$('ws-profile-name').value=p.name;
+  }catch{status('Некорректный файл или превышен лимит профилей.','Invalid file or profile limit exceeded.');}
+ };
  function readLink(){const name=validName($('ws-link-name').value),url=safeLink($('ws-link-url').value);if(!name||!url){status('Введите название и корректный HTTP/HTTPS-адрес.','Enter a name and a valid HTTP/HTTPS URL.');return null;}return {name,url};}
  $('ws-link-add').onclick=()=>{const link=readLink(),next=stateCopy();if(!link||next.links.length>=limits.links)return;selectedLink=crypto.randomUUID();next.links.push({id:selectedLink,...link});next.enabled=true;update(next);};
  $('ws-link-edit').onclick=()=>{const link=readLink(),next=stateCopy(),i=next.links.findIndex(l=>l.id===selectedLink);if(link&&i>=0){next.links[i]={id:selectedLink,...link};update(next);}};
