@@ -1,6 +1,9 @@
 # Changelog
 
 ## 1.9.0 — Development candidate / performance
+- RC2: optional local workspace with up to 8 appearance/service profiles and 20 quick links, lazy bilingual manager, keyboard shortcuts Alt+W and Alt+P. Profiles preserve personal prompts, custom services and wallpapers.
+- RC2: viewport-driven 320 px gallery thumbnails and a serialized decoder; release thumbnail URLs on close and avoid redundant gallery reconstruction. Read full-backup wallpapers sequentially while leaving original images intact.
+- RC2: explicit local performance snapshot and manual link to GitHub releases in About. No automatic update feed, new permissions or telemetry. 60 automated tests; Firefox runtime benchmarking pending.
 - Replace the permanent 100 ms typing poll with a cancellable phase-based scheduler; no typing timers when animation is disabled, reduced motion is requested, page is hidden, settings are open or no empty eligible fields remain.
 - Construct service forms in a fragment, load only visible service icons, avoid rewriting unchanged image URLs, and remove redundant initial form markup. Keep a plain no-JavaScript Google search fallback.
 - Only construct the compact service picker when needed, synchronize settings controls on opening, and skip unchanged localization work.
