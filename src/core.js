@@ -113,3 +113,31 @@ function formatSettingValue(id,value,english){
  const unit=Object.hasOwn(units,id)?units[id]:english?' px':' пкс';
  return String(value)+unit;
 }
+
+// A single cancellable timer. During the idle/hold phases no polling is needed.
+function createTypingCycle({schedule,cancel,candidates,render,reset}){
+ let timer=null,round=0;
+ function stop(){round++;if(timer!==null){cancel(timer);timer=null;}reset();}
+ function sync(){
+  stop();
+  if(!candidates().length)return;
+  const generation=round;
+  const later=(fn,delay)=>{timer=schedule(()=>{if(round!==generation)return;timer=null;fn();},delay);};
+  const begin=()=>{
+   const entries=candidates();if(!entries.length){stop();return;}
+   const max=Math.max(...entries.map(e=>e.hint.length));let position=0;
+   function step(){
+    const active=candidates();if(!active.length){stop();return;}
+    position++;render(active,position);
+    if(position<max)later(step,100);
+    else later(()=>{reset();later(begin,3000);},Math.max(1000,7000-max*100));
+   }
+   step();
+  };
+  later(begin,3000);
+ }
+ return {sync,stop};
+}
+function needsWallpaperRead({backgroundMode,rotate,selected}){
+ return !!selected||(backgroundMode==='image'&&!!rotate);
+}

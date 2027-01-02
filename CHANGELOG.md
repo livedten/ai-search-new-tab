@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.8.0 — Focus Design (accepted and Mozilla-signed)
+## 1.9.0 — Development candidate / performance
+- Replace the permanent 100 ms typing poll with a cancellable phase-based scheduler; no typing timers when animation is disabled, reduced motion is requested, page is hidden, settings are open or no empty eligible fields remain.
+- Construct service forms in a fragment, load only visible service icons, avoid rewriting unchanged image URLs, and remove redundant initial form markup. Keep a plain no-JavaScript Google search fallback.
+- Only construct the compact service picker when needed, synchronize settings controls on opening, and skip unchanged localization work.
+- Open wallpaper IndexedDB lazily; default startup without a selected image or rotation no longer opens the database. Avoid duplicate reads during rotation; batch gallery rendering and decode thumbnails asynchronously.
+- Add deterministic timer and startup regression tests. No new permissions or runtime dependencies. Manual browser and timing acceptance remain pending.
+
+## 1.8.0 — Focus Design (released, Mozilla-signed)
 - Redesign settings as a responsive two-pane workspace with bilingual search, grouped controls, range readouts, a sample preview, an optional Focus preset and save feedback. Share light/dark/system surfaces with the prompt panel. Defer service and wallpaper rendering until needed.
 - Add lazy Prompt Pack Manager: preview text files (JSON/CSV/MD/TXT), filter and select entries, install/update/remove independent local collections with source metadata and an optional GitHub-only host grant.
 - Store packs in settings and full backup, preserve personal prompts and favorites during pack updates. Two original additional GitHub packs are distributed separately, outside the XPI.

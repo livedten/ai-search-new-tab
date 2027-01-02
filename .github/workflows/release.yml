@@ -2,7 +2,7 @@ name: Build unsigned candidate
 on:
   workflow_dispatch:
   push:
-    branches: [develop, feature/v1.8.0-prompt-library]
+    branches: [develop, feature/v1.8.0-prompt-library, feature/v1.9.0-performance]
     paths:
       - 'src/**'
       - '.github/workflows/release.yml'
