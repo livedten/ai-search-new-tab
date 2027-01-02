@@ -33,7 +33,7 @@ export function createCommandPalette({root,getCommands,english,onState,onError})
   try{await item.run();}catch{onError();}finally{executing=false;}
  }
  input.addEventListener('input',render);
- input.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(active+(e.key==='ArrowDown'?1:-1),true);}else if(e.key==='Enter'){e.preventDefault();void run(active);}else if(e.key==='Home'&&e.ctrlKey){e.preventDefault();select(0,true);}else if(e.key==='End'&&e.ctrlKey){e.preventDefault();select(items.length-1,true);}});
+ input.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(active+(e.key==='ArrowDown'?1:-1),true);}else if(e.key==='Enter'){e.preventDefault();void run(active);}else if(e.key==='Home'&&e.ctrlKey){e.preventDefault();select(0,true);}else if(e.key==='End'&&e.ctrlKey){e.preventDefault();select(items.length-1,true);}});
  $('cp-close').onclick=()=>close();
  root.addEventListener('cancel',e=>{e.preventDefault();close();});
  root.addEventListener('click',e=>{if(e.target===root){const box=root.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)close();}});

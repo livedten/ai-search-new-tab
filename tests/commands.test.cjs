@@ -42,6 +42,6 @@ test('portable profile rejects wrong format, excessive content, invalid or dupli
 test('palette and profile transfer stay on explicit actions and filtered ordering is disabled',()=>{
  const app=read('app.js'),palette=read('command-palette.mjs'),workspace=read('workspace.mjs');
  assert.ok(app.includes("import('./command-palette.mjs')"));assert.ok(app.includes("row.draggable=!query"));assert.ok(app.includes("draggedService===null"));
- assert.ok(palette.includes('aria-activedescendant'));assert.ok(!palette.includes('fetch('));assert.ok(!palette.includes('localStorage'));
+ assert.ok(palette.includes('aria-activedescendant'));assert.ok(palette.includes("e.key==='Escape'")&&palette.includes('e.stopPropagation();close()'));assert.ok(!palette.includes('fetch('));assert.ok(!palette.includes('localStorage'));
  assert.ok(workspace.includes('file.size>profileLimit'));assert.ok(workspace.includes('crypto.randomUUID()'));assert.ok(workspace.includes('next.profiles.push(p)'));
 });
