@@ -172,3 +172,45 @@ body[data-theme=light] #settings,body[data-theme=light] #promptPanel{
  #settings .settings-range{flex:1 1 100%}
  #settings .settings-group>label>select,#settings .settings-group>label>input[type=file]{width:100%}
 }
+
+/* Optional workspace: empty by default, no remote icons or animation. */
+#workspaceBar[hidden],#workspaceTools[hidden],#diagnosticsReport[hidden],#copyDiagnostics[hidden]{display:none!important}
+#workspaceBar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:6px 0 10px;min-width:0}
+main[data-layout=columns] #workspaceBar{grid-column:1/-1}
+#workspaceBar button,#workspaceBar select{font:inherit;font-size:13px;max-width:100%;min-height:34px;padding:7px 12px;border:1px solid #ffffff40;border-radius:10px;background:#25252be8;color:#f4f4f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#workspaceBar button{max-width:min(240px,100%);text-align:start}
+body[data-theme=light] #workspaceBar button,body[data-theme=light] #workspaceBar select{background:#ffffffef;color:#252633;border-color:#3333}
+@media(prefers-color-scheme:light){body[data-theme=auto] #workspaceBar button,body[data-theme=auto] #workspaceBar select{background:#ffffffef;color:#252633;border-color:#3333}}
+#workspaceBar :focus-visible{outline:2px solid #829af0;outline-offset:2px}
+#settings #workspaceTools{display:grid;gap:9px;margin-top:12px}
+#settings #workspaceTools .ws-section{display:grid;gap:6px;padding:12px;border:1px solid var(--ui-line);border-radius:8px;min-width:0}
+#settings #workspaceTools .ws-section h4{margin:0;color:var(--ui-text)}
+#settings #workspaceTools input:not([type=checkbox]),#settings #workspaceTools select{width:100%;min-width:0}
+#settings #workspaceTools>label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#settings #workspaceTools .ws-actions{display:flex;flex-wrap:wrap;gap:6px}
+#settings #workspaceTools .ws-actions button{font-size:12px}
+#settings #workspaceTools .ws-help,#settings #ws-status{font-size:12px;color:var(--ui-muted);margin:2px 0}
+#settings #diagnosticsReport{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border:1px solid var(--ui-line);border-radius:8px;padding:10px;background:var(--ui-input);font-size:12px}
+#settings #copyDiagnostics{margin:4px 8px 8px 0}
+.wallpaper-pick img:not([src]){background:var(--ui-side)}
+
+/* Focus command palette: no content or listeners until explicitly opened. */
+#commandPalette{width:min(560px,calc(100% - 24px));max-height:80dvh;padding:16px;overflow:auto;background:#202127;color:#f2f2f5;border:1px solid #454752;border-radius:16px;box-shadow:0 12px 48px #0005}
+#commandPalette::backdrop{background:#0007;backdrop-filter:none}
+.cp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cp-head h2{font-size:17px;margin:0;font-weight:650}.cp-head button{font-size:13px}
+#cp-search{width:100%;padding:11px 12px;border:1px solid #646778;border-radius:9px;font:inherit;color:inherit;background:#17181e;outline-offset:3px}
+#cp-results{max-height:min(350px,48dvh);overflow:auto;margin-top:8px;display:grid;gap:3px;scrollbar-width:thin}
+.cp-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 10px;border:1px solid transparent;border-radius:8px;cursor:pointer}
+.cp-option span{overflow-wrap:anywhere;min-width:0}.cp-option small{font-size:12px;flex-shrink:0;color:#b8bac5}
+.cp-option[aria-selected=true]{background:#343e5c;border-color:#7890d9}.cp-option:hover{border-color:#7890d9}
+#cp-status,#serviceFilterStatus{font-size:12px;margin:8px 0 0;color:#b8bac5}
+#settings #serviceFilter{width:100%;margin:4px 0}#settings #serviceFilterStatus{color:var(--ui-muted)}
+#settings .service-filter-label{font-size:13px;color:var(--ui-muted)}
+body[data-theme=light] #commandPalette{background:#f8f9fc;color:#222630;border-color:#cbd0dc}
+body[data-theme=light] #cp-search{background:white;border-color:#aab5c8}
+body[data-theme=light] #commandPalette button{background:#e5e9f2}
+body[data-theme=light] .cp-option[aria-selected=true]{background:#dce5fc;border-color:#5273c4}
+body[data-theme=light] .cp-option small,body[data-theme=light] #cp-status{color:#555e70}
+@media(prefers-color-scheme:light){body[data-theme=auto] #commandPalette{background:#f8f9fc;color:#222630;border-color:#cbd0dc}body[data-theme=auto] #cp-search{background:white;border-color:#aab5c8}body[data-theme=auto] #commandPalette button{background:#e5e9f2}body[data-theme=auto] .cp-option[aria-selected=true]{background:#dce5fc;border-color:#5273c4}body[data-theme=auto] .cp-option small,body[data-theme=auto] #cp-status{color:#555e70}}
+#settings #ws-profile-file[hidden]{display:none!important}

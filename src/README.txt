@@ -1,7 +1,14 @@
-AI Search New Tab — 1.8.0, development candidate / кандидат разработки
+AI Search New Tab — 1.9.0 RC3, development candidate / кандидат разработки
 Google & AI Search — independent Firefox new-tab extension.
 
 RU:
+Команды: Ctrl+K / Alt+K или кнопка, поиск действий, сервисов и профилей.
+Отдельные профили можно экспортировать и импортировать в JSON.
+Поиск по списку сервисов; для изменения порядка очистите поиск.
+Общие настройки → Профили и быстрые ссылки (Alt+W): до 8 профилей
+оформления и сервисов, до 20 ссылок. Панель выключена по умолчанию.
+Промпты: Alt+P. О программе: локальная диагностика и проверка релизов.
+Миниатюры галереи загружаются по мере просмотра.
 Панель «Промпты»: 100 шаблонов RU/EN, категории, поиск, избранное,
 конструктор, гид, собственные шаблоны, импорт и экспорт JSON.
 Панель сворачивается и отключается в общих настройках.
@@ -17,6 +24,13 @@ RU:
 предпросмотр полей и необязательный стиль Focus.
 
 EN:
+Commands: Ctrl+K / Alt+K or button, find actions, services and profiles.
+Individual profiles can be exported/imported as JSON.
+Filter service settings; clear the filter to reorder.
+General → Profiles and quick links (Alt+W): up to 8 appearance/service
+profiles and 20 quick links. The bar is disabled by default.
+Prompts: Alt+P. About: local diagnostics and manual release check.
+Gallery thumbnails are decoded as they enter the viewport.
 Settings: searchable sections, grouped controls, range values,
 field preview and optional Focus style.
 The Prompts panel contains 100 RU/EN templates, categories, search,
